@@ -1,7 +1,7 @@
 const fs=require('node:fs'), zlib=require('node:zlib'),api=require('./api.cjs')
 const out='spatial/directions.json'
 if(!fs.existsSync(out))fs.writeFileSync(out,'[]')
-const {campus,Navigation,access,ground,indexOf,coord,around,sites,posOf}=api("export * from './src/world.js';export * from './src/navigation.js';export * from './src/survey.js';export * from './src/sites.js'")
+const {campus,Navigation,surfaceCost,gradeCost,access,ground,indexOf,coord,around,sites,posOf}=api("export * from './src/world.js';export * from './src/navigation.js';export * from './src/survey.js';export * from './src/sites.js'")
 const nav=new Navigation(campus())
 const {grid,width:W,height:H,step,x:X,z:Z}=access,N=grid.length
 const weight=new Uint8Array(N),edges=new Uint8Array(N),heights=new Int16Array(N)
@@ -11,7 +11,7 @@ for(let k=0;k<N;k++){
  if(!grid[k])continue
  const x=X+(k%W)*step,z=Z+Math.floor(k/W)*step,h=ground(x,z)
  if(!nav.test(x,z,.475,h))continue
- weight[k]=grid[k]===6?52:grid[k]===2?12:10
+ weight[k]=Math.round(10*surfaceCost(grid[k]))
  heights[k]=Math.round(h*100);n++
 }
 console.log(n,'available cells')
@@ -57,7 +57,10 @@ function solve(id){
   for(let j=0;e;j++,e>>=1){
    if(!(e&1))continue
    let d=i+around[j],w=weight[i]+weight[d],dh=Math.abs(heights[d]-heights[i])
-   let v=at+(j%2?Math.round(1.41421*w):w)+Math.floor(Math.max(0,dh-12)*.87)
+   const length=j%2?Math.SQRT2:1
+   const cost=Math.round(length*w+20/step*gradeCost(length*step,dh*.01))
+   if(cost>=buckets.length)throw Error('Route edge exceeds bucket capacity')
+   const v=at+cost
    if(v<dist[d]){
     dist[d]=v;code[d]=((j+4)&7)+1
     buckets[v&255].push(d);num++

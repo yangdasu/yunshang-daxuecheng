@@ -359,7 +359,6 @@ def terrain(q,land,heights):
  for i in np.unique(ff[ix==mat.index('water')]):
   elev[i]=-27.85 if pts[i,0]>950 else -14.89 if pts[i,0]>550 else 5.73
  from soften import smooth_roads
- elev=smooth_roads(pts,ff,mat,ix,elev,q)
  # Seat the terrain under the timber risers. Keep the upper landing
  # continuous with the western approach, with no surface above a tread.
  x,z,t,y=q.extras['seatSteps']
@@ -377,6 +376,7 @@ def terrain(q,land,heights):
   pick=np.flatnonzero((pts[:,0]>x-5)&(pts[:,0]<X+5)&(pts[:,1]>z-5)&(pts[:,1]<Z+5)&~protected)
   dist=sh.distance(g,sh.points(pts[pick]))
   elev[pick]+=(b['y']-elev[pick])*smooth((4.75-dist)/3.71)
+ elev=smooth_roads(pts,ff,mat,ix,elev,q)
  # Preserve the wooded knoll immediately west of the inlet, distinct in
  # the university's aerial view. Only vertices off constructed surfaces
  # rise, so the new shoulder cannot kink a pavement or the bank.

@@ -26,7 +26,7 @@ export function walking(s,p,nav,actor,fx,audio,api){
   if(s.route.length>1){
    while(s.route.length>2){
     const next=s.route[1],b=s.route[2],d=dist(start,b.x,b.z)
-    if(d>58||dist(start,next.x,next.z)>7||!nav.segment(start,b,.372,d*1.27+1.5))break
+    if(d>58||dist(start,next.x,next.z)>7||!nav.segment(start,b,.372,d*1.16+.85))break
     s.route.splice(1,1)
    }
    if(!nav.segment(start,s.route[1],.28))s.route=[]

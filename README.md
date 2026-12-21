@@ -23,6 +23,8 @@
 
 手机用左侧摇杆移动，滑动画面环视，双指缩放。点小地图可以搜索建筑、选择落点或测距。
 
+步行指引会综合路线长度、路面类型和坡度，优先选择较缓的铺装路面。校园保留台阶、桥面和下穿路，自动路线仍可能经过台阶。
+
 ## 模型下载
 
 [版本下载页](https://github.com/yangdasu/yunshang-guimin/releases/latest)提供单文件网页、四季 Blender 工程和独立春季 GLB。Blender 工程每季有 28 个相机，第 25 至 28 号分别从校外看贵山三号门、二号门、百川北门和东门。人物交互与实时天气在网页中体验。
@@ -36,9 +38,15 @@ npm ci
 npm run build
 ```
 
-产物为 `build/云上贵民.html`。执行 `npm run pages` 也会更新 GitHub Pages 使用的根目录 `index.html`。执行 `npm test` 运行浏览器回归测试。macOS 默认使用 Google Chrome，其他系统可设置 `BROWSER_PATH` 指向 Chrome 可执行文件。
+产物为 `build/云上贵民.html`。执行 `npm run pages` 也会更新 GitHub Pages 使用的根目录 `index.html`。执行 `npm test` 检查道路坡度并运行浏览器回归测试。macOS 默认使用 Google Chrome，其他系统可设置 `BROWSER_PATH` 指向 Chrome 可执行文件。
 
 场景和交互代码在 `src/`，浏览器使用的空间数据、贴图在 `spatial/` 和 `tex/`。重建网页无需重新处理地形。部分素材生成脚本依赖本地字体和未随仓库分发的原始影像。
+
+### 检查地面路线
+
+- `node tests/grades.cjs` 沿道路中心线与两侧各按一米弧长取样，计算相邻可行走点的高差。独立桥面、台阶和门廊另由 `node tests/entries.cjs` 检查。
+- `node tests/walk.cjs` 验证六个地点之间的 36 种自动步行组合，记录行走距离、草地距离和相邻模拟帧的最大高度变化。
+- 修改地形或通行成本后，先运行 `node tools/bake-paths.cjs` 和 `node tools/ground-spots.cjs` 更新导航数据，再构建网页。
 
 ## 复原说明与致谢
 

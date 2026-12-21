@@ -9,6 +9,12 @@ export const around=[1,W+1,W,W-1,-1,-W-1,-W,1-W]
 export const posOf=i=>({x:sites[i].token[0],z:sites[i].token[1]})
 export const coord=k=>({x:X+k%W*gridW,z:Z+Math.floor(k/W)*gridW})
 export const indexOf=(x,z)=>Math.round((x-X)/gridW)+Math.round((z-Z)/gridW)*W
+// Cost in equivalent metres. Use horizontal distance so diagonal links,
+// straight shortcuts and the underlying route all price the same slope.
+export const surfaceCost=tile=>tile===6?5.2:tile===2?1.2:1
+export function gradeCost(run,rise){
+ return Math.min(3.4*run,Math.max(0,Math.abs(rise)-.055*run)*10)
+}
 export function contains(o,x,z,r){
  const a=x-o.x,b=z-o.z
  return Math.abs(a*o.c+b*o.s)<o.u+r&&Math.abs(b*o.c-a*o.s)<o.v+r
@@ -89,13 +95,20 @@ export class Navigation{
  }
  segment(a,b,r=.365,maxCost=Infinity){
   const dx=b.x-a.x,dz=b.z-a.z,d=hypot(dx,dz),n=Math.ceil(d/.128)
-  let prev=ground(a.x,a.z),cost=0
+  if(!n)return true
+  let prev=ground(a.x,a.z),cost=0,base=prev,from=0
+  const stride=Math.max(1,Math.round(gridW*n/d))
   for(let k=1;k<=n;k++){
    let x=a.x+dx*k/n,z=a.z+dz*k/n,h=ground(x,z)
    if(Math.abs(prev-h)>.275||!this.test(x,z,r,h))return false
    if(maxCost<Infinity){
     const c=tileAt(x,z)
-    cost+=(c===6?5.1:c===2?1.19:1)*d/n
+    cost+=surfaceCost(c)*d/n
+    // Accumulate over roughly one grid cell, independent of step frequency.
+    if(k-from>=stride||k===n){
+     cost+=gradeCost((k-from)*d/n,h-base)
+     base=h;from=k
+    }
     if(cost>maxCost)return false
    }
    prev=h
@@ -104,7 +117,7 @@ export class Navigation{
  }
  path(start,end){
   const range=hypot(start.x-end.x,start.z-end.z)
-  if(range<95&&this.segment(start,end,.309,range*1.28+4))return [start,end]
+  if(range<95&&this.segment(start,end,.309,range*1.21+1.5))return [start,end]
   const id=sites.findIndex(o=>hypot(o.token[0]-end.x,o.token[1]-end.z)<.015)
   if(id<0||!fields[id])return this.segment(start,end,.285)?[start,end]:[]
   if(this.treeId!==id){
@@ -128,9 +141,11 @@ export class Navigation{
    }
   }
   if(cur<0)return []
+  let lastHeight=ground(start.x,start.z),lastCost=surfaceCost(tileAt(start.x,start.z))
   function append(p){
-   const last=nodes.at(-1),v=tileAt(p.x,p.z)
-   p.cost=last.cost+dist(p,last)*(v===6?5.1:v===2?1.19:1)
+   const last=nodes.at(-1),run=dist(p,last),h=ground(p.x,p.z),v=surfaceCost(tileAt(p.x,p.z))
+   p.cost=last.cost+run*(lastCost+v)*.5+gradeCost(run,h-lastHeight)
+   lastHeight=h;lastCost=v
    nodes.push(p)
   }
   for(let n=0;n<10000;n++){
@@ -145,7 +160,7 @@ export class Navigation{
   for(let i=0;i<nodes.length-1;){
    const a=nodes[i]
    let j=Math.min(i+42,nodes.length-1)
-   while(j>i+1&&!this.segment(a,nodes[j],i?.344:.28,1.075*(nodes[j].cost-a.cost)+1.6)){
+   while(j>i+1&&!this.segment(a,nodes[j],i?.344:.28,1.045*(nodes[j].cost-a.cost)+.95)){
     j-=Math.max(1,Math.floor((j-i)*.21))
    }
    if(j===i+1&&!this.segment(a,nodes[j],.28))return []
