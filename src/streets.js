@@ -42,7 +42,7 @@ function pole(b,f,i,v,scale=1,solar=false){
 export function streets(b){
  b.zone('10 贵山校区｜门前路、排水沟与停车线')
  // Warm granite joint bands along the Guishan axis.
- for(let z of [523,526,529,575,578])for(let s=0;s<8;s++){
+ for(let z of [523,526,529,575,578])for(let s=0;s<5;s++){
   let x=448+s*26
   ribbon(b,G.p(x,z+.052*(x-448)),G.p(x+25.63,z+.052*(x+25.63-448)),.135,'#978977',.024)
  }

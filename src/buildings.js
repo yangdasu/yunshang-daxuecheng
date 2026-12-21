@@ -1,4 +1,5 @@
-import {dormEnds,flatDetail,museumRoof,roofLights} from './rooflines.js'
+import {towerStorey,residenceTrim} from './residences.js'
+import {towerCrown,dormGrids,dormEnds,flatDetail,museumRoof,roofLights} from './rooflines.js'
 import {residenceBay,exteriorBay,foyer,runoff,roofTrim,bayUV} from './facade.js'
 import {baichuanWall,eastCourt} from './quads.js'
 import {civic} from './auditorium.js'
@@ -344,6 +345,10 @@ export function siya(b){
   b.box(x,y+12.5,44,27.37,12.96,30.61,white,'limestone')
   b.box(x,y+19.42,44,27.4,2.7,30.65,white,'limestone')
   glassFrame(b,x,y+10.94,59.36,11.92,9.95,'skyglass',8)
+  for(const edge of signs){
+   b.box(x+edge*6.067,y+11.21,59.645,.19,10.14,.63,'#cfccbd','limestone')
+   b.box(x+edge*5.912,y+11.16,59.976,.081,10.17,.088,'#958c75','metal')
+  }
   b.box(x,y+15.4,59.71,12.35,.338,.984,white,'limestone')
   b.front(x,y+18.62,59.36,27.18,2.45,white,'skyglass')
   for(let i=-11;i<=11;i++)b.box(x+i*1.176,y+18.64,59.65,.163,2.54,.684,'#b47141','wood')
@@ -360,6 +365,10 @@ export function siya(b){
    let w=offset?24:53
    lattice(b,offset,y+11.12,.035,w,10.34,Math.round(w/2.43))
    lattice(b,offset,y+2.48,.027,w,4.79,Math.round(w/3.82))
+   if(!offset)for(let k=-10;k<=10;k++){
+    b.box(k*2.409,y+11.31,.381,.31,10.65,.823,'#e9e6dc','limestone')
+    b.box(k*2.409,y+11.31,.823,.33,10.68,.077,'#fff9ea','stone')
+   }
    b.front(offset,y+18.49,.02,w,2.19,white,'skyglass')
    for(let i=0;i<Math.floor(w/1.24);i++)b.box(offset-w*.5+.74+i*1.24,y+18.55,.26,.162,2.36,.52,'#b87649','wood')
   }
@@ -418,6 +427,18 @@ export function dongqing(b){
   b.box(0,33.42,-.15,60.03,8.04,21.27,'#f2efe9','limestone')
   b.rect(0,0,69.4,25.7,'栋青图书馆',42.38,-4.5)
   const sillY=4.23,glassTop=37.23,glassW=28.44,glassH=glassTop-sillY
+  // The campus photograph shows a horizontal light band and two dark
+  // opening lights per row, inset in the central blue curtain wall.
+  for(let row=1;row<=7;row++){
+   const q=sillY+row*glassH/8
+   b.box(0,q-.374,13.415,glassW,.516,.116,'#98a8ba','metal')
+   for(const side of signs){
+    const xx=side*glassW*2/15
+    b.front(xx,q-1.509,13.433,1.65,1.454,'#2e485d','plain')
+    b.box(xx,q-1.523,13.583,1.644,1.437,.083,'#354b56','metal',0,-.178)
+    b.box(xx,q-1.523,13.621,1.516,1.315,.091,'#668396','skyglass',0,-.178)
+   }
+  }
   b.box(0,18.62,11.85,glassW+.41,37.24,2.88,'#394451','metal')
   b.front(0,(glassTop+sillY)*.5,13.34,glassW,glassH,white,'atriumglass',0,[0,0,3.75,0,3.75,4,0,4])
   for(let k=0;k<=15;k++){
@@ -666,6 +687,13 @@ function floorFace(b,def,a,d,lo,hi){
    }
    continue
   }
+  if(style==='high'&&j){
+   // Keep seeded window choices for the following buildings unchanged.
+   const warm=[]
+   for(let i=0;i<bays;i++)if(!shortEnd||!i||i===bays-1)warm.push(rnd()<.113)
+   towerStorey(b,w,Y,H,j,bays,warm)
+   continue
+  }
   if(brick&&!shortEnd&&(style!=='red'||!j)){
    b.front(0,Y,.032,w-.58,H-.038,j===def.n-1?'#fff9e9':'#faf6ed','stone')
    for(let i=1;i<bays;i+=2)b.front((i-bays*.5)*span,Y,.064,span*.67,H-.083,style==='red'?'#f7e3d4':'#aa4736','bricks')
@@ -704,6 +732,7 @@ function floorFace(b,def,a,d,lo,hi){
   }
   if(entry)foyer(b,0,span*entryBays-.22,H,def)
  }
+ if(!lo&&w>8&&(style==='dorm'||style==='red'))residenceTrim(b,w,h,style)
  if(style==='red'&&!shortEnd&&hi>1){
   // Close the underside of the first projecting storey across the run.
   const y=(lo?0:H)-.062,x=span*bays/2
@@ -778,13 +807,26 @@ function cap(b,block,def,i){
  let h=H+(i%4)*.014
  const gable=def.c==='贵山'&&style==='school'
  const stepped=(def.id==='G13'||def.id==='G14')&&floors===4
- const flat=['G19','G20'].includes(def.id)||(!stepped&&floors<def.n)||['lab','aux','admin','change','gym'].includes(style)||['G03','G04','G05','G06','G08'].includes(def.id)
+ const flat=style==='high'||['G19','G20'].includes(def.id)||(!stepped&&floors<def.n)||['lab','aux','admin','change','gym'].includes(style)||['G03','G04','G05','G06'].includes(def.id)
  const attic=style==='red'&&floors===def.n?2.365:0
  const rise=flat?0:Math.min(4.95,Math.min(width,depth)*(gable?.185:.144))
- const top=style==='gym'?3.9:def.id==='G21'?5.8:def.id==='G04'?3.3:.82
+ const top=style==='high'?7.06:style==='gym'?3.9:def.id==='G21'?5.8:def.id==='G04'?3.3:.82
  const turret=attic&&width>54?4.52:0
  b.rect(0,0,width,depth,def.name,H+Math.max(rise+attic+turret,top),-1.6)
  b.box(0,h-.2,0,width+.75,.47,depth+.75,'#c2c0b7','concrete')
+ if(style==='high'){
+  towerCrown(b,width,depth,h)
+  return
+ }
+ if(def.id==='BD8'&&i===2){
+  // The white link spans the gap between the two pitched wings.
+  const span=23.56
+  b.box(0,h+.244,0,width+.33,.44,span,'#f3f1e5','stone')
+  for(let k=-8;k<=8;k++)b.box(3.1*k,h+.514,0,.083,.126,span,'#b9c3bf','metal')
+  for(const side of signs)b.box(side*width/2,h+.583,0,.217,.461,span,'#ece6db','stone')
+  b.plane(0,h+.626,0,width,span,white,'snow')
+  return
+ }
  if(flat){
   b.plane(0,h+.054,0,width+.58,depth+.58,style==='gym'?'#d9e0de':'#aaa9a1',style==='gym'?'metal':'concrete')
   b.plane(0,h+.091,0,width+.63,depth+.63,white,'snow')
@@ -858,10 +900,24 @@ function cap(b,block,def,i){
   }
   if((def.id==='B06'||def.id==='B07')&&i<2)roofPanels(b,i,d,xr,h,rise)
  }
+ if(style==='dorm'&&width>74&&depth<28){
+  // Regular strips behind the long ridges at the Guishan residences.
+  const z=-.369*d,tilt=-Math.atan(2*(rise-.06)/d),y=h+.06+.262*(rise-.06)+.116
+  const n=Math.floor((w-d)/3.058)
+  for(let k=0;k<n;k++){
+   const u=(k-(n-1)/2)*3.058
+   if(Math.abs(u)<2.9)continue
+   b.box(u,y,z,3.036,.12,3.84,'#839399','metal',0,tilt)
+   b.box(u,y+.072,z,2.846,.074,3.63,'#9aabb1','skyglass',0,tilt)
+   b.box(u,y+.13,z,.064,.053,3.72,'#c7cccb','metal',0,tilt)
+   b.box(u,y+.21,z,3.049,.08,3.83,white,'snow',0,tilt)
+  }
+ }
+ if(style==='red')dormGrids(b,w,d,h,rise)
  roofLights(b,def.id,i,w,d,h,rise)
  const terracotta=brick||['BD8','BW04','BW05'].includes(def.id)
  const ridge=terracotta?'#b4553c':gable?'#343e4c':'#665e55'
- const color=terracotta?'#e2b7a5':style==='school'&&!gable?'#d0e2ee':gable?'#c1cbd3':style==='dorm'?'#dde0e4':'#d2cfc6'
+ const color=terracotta?'#ffcfcd':style==='school'&&!gable?'#d0e2ee':gable?'#e5e3da':style==='dorm'?'#f2eee9':'#d2cfc6'
  const tile=terracotta?'terra':'roof'
  if(gable){
   b.box(0,h-.348,0,w-.31,.38,d-.31,'#eee2c8','limestone')

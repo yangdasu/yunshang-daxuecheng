@@ -1,3 +1,4 @@
+const {neighbourhood}=require('./horizon.cjs')
 // Bake diffuse sky occlusion in metric space. Each building has its own
 // orthographic depth maps. No direct sun, so the shadows still move at runtime.
 const fs=require('node:fs'),zlib=require('node:zlib')
@@ -57,10 +58,12 @@ function bake(group){
    if(dz>.063+.74/(dot*scale))covered[i]+=dot*(.55+.45/(1+dz*.12))
   }
  }
- const bytes=Buffer.alloc(n)
+ const bytes=Buffer.alloc(n),ambient=neighbourhood(group.name)
  for(let i=0;i<n;i++){
   const obstruction=weight[i]>.1?covered[i]/weight[i]:.61
-  bytes[i]=Math.round(17*Math.min(1,obstruction))*7
+  const local=Math.round(17*Math.min(1,obstruction))*7
+  const neighbour=ambient(p[i*3],p[i*3+1],p[i*3+2])
+  bytes[i]=Math.round(local+neighbour*(1-local/255))
  }
  groups.push(group.name)
  for(const m of meshes){

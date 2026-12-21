@@ -157,3 +157,48 @@ export function roofLights(b,id,i,w,d,y,rise){
   }
  }
 }
+
+// Two dark pavilions rise above the low parapet. The inset roof between
+// them stays flat. The low structures beside them are modelled as housings.
+export function towerCrown(b,w,d,h){
+ b.box(0,h-.13,0,w+2.1,.46,d+2.1,'#804437','stone')
+ b.box(0,h+.163,0,w+2.31,.183,d+2.27,'#49464a','metal')
+ b.plane(0,h+.27,0,w+2.25,d+2.22,snow,'snow')
+ for(const s of ends){
+  const z=s*d*.263,x=-w*.183
+  b.box(x,h+2.077,z,10.36,3.737,11.31,'#e4ab91','stone')
+  b.box(x,h+3.946,z,11.21,.27,12.12,'#efdec9','stone')
+  for(const v of ends){
+   for(let k=-1;k<=1;k++){
+    b.front(x+v*5.203,h+2.287,z+k*2.661,1.984,1.749,'#98b1c3','glass',v*Math.PI/2)
+    b.box(x+v*5.3,h+1.349,z+k*2.661,.314,.126,2.126,cream,'stone')
+   }
+   b.box(x+v*5.024,h+2.11,z+5.67,.355,3.642,.183,cream,'stone')
+  }
+  hip(b,x,h+4.235,z,13.28,14.21,2.784)
+  b.box(3.47,h+1.182,z,3.76,1.94,14.17,cream,'stone')
+  b.box(3.47,h+2.187,z,4.13,.163,14.61,zinc,'metal')
+  b.plane(3.47,h+2.278,z,4.18,14.62,snow,'snow')
+  b.box(0,h+.528,s*d/2,w,.684,.291,rim,'metal')
+  b.box(s*w/2,h+.532,0,.263,.691,d,rim,'metal')
+ }
+}
+// Repeated light rectangles on the north slope of long red roofs.
+// Their function is unknown. Place only the visible gridded surfaces.
+export function dormGrids(b,w,d,h,rise){
+ if(w<66||d>24)return
+ const slope=(rise-.06)*2/d,tilt=-Math.atan(slope),z=-d*.303
+ const y=h+rise+z*slope+.154
+ const run=w-24,count=Math.round(run/7.25),pitch=run/count
+ for(let i=0;i<count;i++){
+  const x=(i-(count-1)*.5)*pitch,width=pitch*.821
+  b.box(x,y,z,width,.171,3.52,'#5d6363','metal',0,tilt)
+  b.box(x,y+.109,z,width-.188,.061,3.33,'#a0b5b9','metal',0,tilt)
+  for(let j=-2;j<=2;j++){
+   const dz=j*.775
+   b.box(x,y+.158+dz*slope,z+dz,width,.044,.085,'#dddace','metal',0,tilt)
+  }
+  for(const s of ends)b.box(x+s*width*.222,y+.173,z,.087,.05,3.48,'#c4caca','metal',0,tilt)
+  b.box(x,y+.241,z,width,.102,3.592,snow,'snow',0,tilt)
+ }
+}

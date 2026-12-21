@@ -21,6 +21,22 @@ export function terrain(b){
  const rim=new Uint8Array(V),road=new Set(['asphalt','parking','distant'])
  const path=new Set(['walk','hard','gate','slab','promenade','plaza','clay'])
  const garden=new Set(['meadow','island','lawn','gravel'])
+ // Blend neighbouring face normals on driveable surfaces. Steep cuts,
+ // stair edges, buildings and bridge approaches retain their own normals.
+ const normals=new Float32Array(3*V)
+ for(let i=0;i<cnt;i++){
+  const m=mats[ix[i]]
+  if(!road.has(m)&&!path.has(m)&&m!=='edge')continue
+  const a=faces[i*3],f=faces[i*3+1],d=faces[i*3+2]
+  const e=pts[f]-pts[a],h=pts[f+V]-pts[a+V],l=pts[f+V*2]-pts[a+V*2]
+  const s=pts[d]-pts[a],t=pts[d+V]-pts[a+V],u=pts[d+V*2]-pts[a+V*2]
+  const x=h*u-l*t,y=l*s-e*u,z=e*t-h*s
+  if(y<=0||x*x+z*z>.0484*y*y)continue
+  const scale=1/Math.sqrt(y)
+  for(const v of [a,f,d]){
+   normals[v]+=x*scale;normals[v+V]+=y*scale;normals[v+2*V]+=z*scale
+  }
+ }
  const buckets=new Map()
  for(let i=0;i<cnt;i++){
   const a=faces[3*i],x=pts[a]/100,z=pts[2*V+a]/100
@@ -64,7 +80,11 @@ export function terrain(b){
      const u=x-grid.x,v=z-grid.z
      bt.uv.push((u*grid.c+v*grid.s)/r,(u*grid.s-v*grid.c)/r)
     }else bt.uv.push(x/r,-z/r)
-    bt.col.push(C.r*beta,C.g*beta,C.b*beta);bt.norm.push(nx,ny,nz)
+    bt.col.push(C.r*beta,C.g*beta,C.b*beta)
+    if((street||paved||mats[ix[i]]==='edge')&&normals[v+V]>0&&ny>.99){
+     const u=normals[v],w=normals[v+V]*1.6,r=normals[v+V*2],n=Math.hypot(u,w,r)
+     bt.norm.push(u/n,w/n,r/n)
+    }else bt.norm.push(nx,ny,nz)
    }
    bt.idx.push(j,j+1,j+2)
   }

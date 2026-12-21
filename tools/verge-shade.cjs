@@ -1,3 +1,4 @@
+const {groundShade}=require('./horizon.cjs')
 // Tree crowns attenuate diffuse light across adjacent ground triangles.
 // Bake only a broad, direction-free falloff, not a fixed solar shadow.
 const fs=require('node:fs'),zlib=require('node:zlib')
@@ -22,7 +23,7 @@ for(const [x,z,h,type] of city.plants)shade(x,z,Math.min(11.5,h*.84),type==='nee
 for(const o of city.bounds)if(['长椅','花坛','岸边石柱','挑臂路灯','庭灯','灯杆','路灯','校名石'].includes(o.kind))
  shade(o.x,o.z,Math.min(5,1.5+Math.max(o.w,o.d)*.47),.21)
 const bytes=Buffer.alloc(V)
-for(let i=0;i<V;i++)bytes[i]=Math.round(255*Math.min(.38,weights[i]))
+for(let i=0;i<V;i++)bytes[i]=Math.round(255*(1-(1-Math.min(.38,weights[i]))*(1-groundShade(i))))
 const data=zlib.deflateSync(bytes,{level:9}).toString('base64')
 fs.writeFileSync('spatial/verge-shade.json',JSON.stringify({v:V,data}))
 console.log('Affected vertices',bytes.filter(n=>n>0).length,'data',data.length)

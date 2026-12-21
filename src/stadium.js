@@ -95,20 +95,43 @@ function field(b,d,n){
    b.bar([old,y-4,z],[base-1.8,y+.58,z],.53,metal,'metal')
    b.bar([old-3.87,y-.415,z],[base+1.4,y+1.62,z],.62,metal,'metal')
    if(n===1){
+    if(i>0&&i<cols){
+     b.bar([old,8.12,z],[old+2.35,y-.11,z],.551,white,'stone')
+     b.bar([old,8.12,z],[old-2.35,y-.54,z],.551,white,'stone')
+     b.box(old-.47,10.27,z,1.058,5.29,pitch+.05,'#d3c8b8','stone')
+    }
     b.rod([old,y,z],[old+1.3,y+7.4,z],.32,ivory(), 'metal')
     b.rod([old+1.3,y+7.4,z],[base+1.4,y+1.63,z],.108,white,'metal')
     b.rod([old+1.3,y+7.4,z],[old-3.87,y-.415,z],.108,white,'metal')
    }
    if(i===cols)continue
+   // Under the concrete folds at Guishan are shallow longitudinal ribs.
+   // The suspended canopy at the Baichuan east field has a steel web.
+   const rib=(t,v,drop=0)=>{
+    const a=z+t*pitch,arch=n===0?.93*sn(t*pi):0
+    return [old-4.34+(base-old+6.3)*v+(n===0?.85*sn(t*pi):0),
+     height(a)+arch+2.1*v-.28-drop,a]
+   }
    for(let j=0;j<8;j++){
     let f=j/8,g=(j+1)/8
-    function pt(t,x){
-     let zp=z+t*pitch,a=height(zp)+.93*sn(t*pi)+2.1*x-.28
-     return [old-4.34+(base-old+6.3)*x+.85*sn(t*pi),a,zp]
+    b.quad(rib(f,0),rib(g,0),rib(g,1),rib(f,1),n===0?'#eee9dd':'#d1d4d8','concrete',null,true)
+    b.bar(rib(f,1),rib(g,1),.32,metal,'metal')
+    b.bar(rib(f,0),rib(g,0),.37,'#989b99','metal')
+    if(n===0){
+     b.quad(rib(f,1,.62),rib(g,1,.62),rib(g,1),rib(f,1),'#d7d0be','concrete',null,true)
+     b.bar(rib(f,1,.62),rib(g,1,.62),.128,'#aea898','metal')
+     b.bar(rib(f,.05,.085),rib(f,1,.097),.132,'#c5bfb2','metal')
+     if(!j){
+      b.bar(rib(f,.21,2.49),rib(f,.905,.604),.447,'#dad8d0','stone')
+      b.bar([old,y-3,z],rib(f,.21,2.49),.56,'#ddd7ca','stone')
+     }
+    }else{
+     for(const v of [1,.74,.45,.12]){
+      b.bar(rib(f,v,1.644),rib(g,v,1.644),.151,metal,'metal')
+      b.bar(rib(f,v,j%2?1.644:0),rib(g,v,j%2?0:1.644),.114,white,'metal')
+     }
+     if(j%2)b.bar(rib(f,.12,1.644),rib(f,1,1.644),.139,metal,'metal')
     }
-    b.quad(pt(f,0),pt(g,0),pt(g,1),pt(f,1),n===0?'#eee9dd':'#d1d4d8','concrete',null,true)
-    b.bar(pt(f,1),pt(g,1),.32,metal,'metal')
-    b.bar(pt(f,0),pt(g,0),.37,'#989b99','metal')
    }
   }
   // Throwing sectors, edge fence and the bank of flagpoles on the straight opposite the stand.
