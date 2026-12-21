@@ -1,0 +1,17 @@
+# Local build products, installed tools and reference material
+/node_modules
+/refs
+/inputs/
+/build/
+/tmp/
+/qa/
+/.venv/
+/.geo/
+.DS_Store
+__pycache__/
+*.pyc
+.env
+.env.*
+*.blend*
+*.glb
+*.zip

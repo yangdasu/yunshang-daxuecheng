@@ -1,0 +1,75 @@
+/* 云上贵民 · 民大部分，与云上贵财的布局规则分开维护。 */
+:root{color-scheme:light;--ink:#173849;--gold:#ffe19b;--pine:#1a564f;--paper:#fffdf5}
+html,body{height:100%;overscroll-behavior:none}
+body{-webkit-font-smoothing:antialiased;font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+button,a,input{font-family:inherit}
+button:disabled{opacity:.55;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible,#airNames span:focus-visible{outline:3px solid #82cddd;outline-offset:3px}
+button:disabled:hover{transform:none}
+#view,#panel{outline:0}
+#view{touch-action:none}
+[data-i]{display:inline-flex;align-items:center;justify-content:center;font-style:normal}
+#flash{position:fixed;inset:0;pointer-events:none;z-index:10;opacity:0;background:white}
+#toast{z-index:4;pointer-events:none;font-size:14px;max-width:94vw;overflow-wrap:anywhere;white-space:normal;text-align:center;line-height:1.5}
+#startMenu #schoolLogo{display:flex;align-items:center;gap:.38em;font-size:min(2.23vw,3.46dvh);color:#fffef3}
+#schoolLogo .badge{width:2.04em;height:2.04em}
+#schoolLogo>div{display:grid;gap:.22em}
+#schoolLogo strong{font:900 1em/1.1 "Kaiti SC","STKaiti","KaiTi","STSong",serif;letter-spacing:.1em;white-space:nowrap}
+#schoolLogo small{font:600 .335em/1.22 "Arial",sans-serif;letter-spacing:.045em;color:#f3f9e8;white-space:nowrap}
+#startMenu .brand .wordmark{line-height:1.01;white-space:nowrap}
+#startMenu .brand b{font-weight:650}
+#startMenu #tourStart:enabled{color:#f4f7ec}
+#startMenu #tourStart:enabled:is(:hover,:focus-visible){color:var(--lime)}
+#startMenu #resource{white-space:normal}
+#retry{margin-left:12px;padding:5px 10px;border:1px solid currentColor;border-radius:6px}
+#profile:hover .headshot{background:#397260}
+#avatarPic{display:block;width:139%;margin:-5% 0 0 -19.5%}
+#stageName{white-space:nowrap}
+.stageSwitch div{min-width:6.8em}
+header{text-shadow:0 1px 4px #10233595,0 2px 16px #0a284841}
+h1 .badge{width:48px;height:48px;color:#fff9eb;border-radius:50%;background:#9e372ff5;box-shadow:0 2px 8px #0d27385e}
+#here{min-height:23px;text-align:left}
+#here:hover{color:var(--gold)}
+#loc{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.glass,#tools button,#keys,#toast,#sprint{-webkit-backdrop-filter:blur(15px)}
+#journal{position:fixed;left:32px;top:124px;padding:10px 14px;font-size:14px;font-weight:550;white-space:nowrap}
+#journal b{color:var(--gold);font:650 14px Arial,sans-serif;letter-spacing:.02em}
+#journal svg{width:18px;height:18px;color:#ffdfa0}
+#funButton{top:177px;min-height:42px}
+#funButton:before{content:"";width:11px;height:11px;border-radius:50%;border:2px solid #8b4320;outline:1px dotted #8b4320;outline-offset:-4px;rotate:-14deg}
+:is(.observing,.shooting,.flying) :is(#journal,#jump,#steer,#funButton,#rideSpeed){display:none!important}
+#journal:hover,#flightMenu button:not(#returnHome):hover,#rideBtn:hover,#tour:hover,#perspective:hover,#overview:hover{background:#163e5ceb}
+#funButton:hover,#launch:hover,#returnHome:hover{background:#ffebae}
+#keys{pointer-events:none}
+#rideSpeed{bottom:94px;z-index:1}
+#jump{display:none;position:fixed}
+#steer{position:fixed;left:50%;bottom:94px;translate:-50% 0;padding:6px 8px 6px 15px;display:flex;gap:12px;align-items:center;background:#0b323fdf;border-radius:26px;white-space:nowrap;max-width:94vw}
+#steerIcon{color:var(--gold);flex:none}
+#steerIcon svg{width:20px;height:20px;fill:#ffdf8f50}
+#guideText{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;text-overflow:ellipsis;overflow:hidden}
+#auto{background:var(--gold);font-size:13px;font-weight:650;color:#163442;min-height:34px;border-radius:22px;padding:0 14px}
+#endGuide{width:31px;height:31px;border-radius:50%;background:#ffffff24}
+#endGuide svg{width:18px}
+#action{bottom:94px}
+body:has(#steer:not([hidden])) :is(#action,#rideSpeed){bottom:154px}
+body:has(#rideSpeed:not([hidden])) #action{bottom:148px}
+body:has(#steer:not([hidden]),#rideSpeed:not([hidden])) #keys span:nth-child(3){color:var(--gold)}
+#airNames span{pointer-events:auto;cursor:pointer}
+#airNames span:hover{color:#ffe2a1;background:#0b2533}
+#camTop button{white-space:nowrap}
+#clock,#climate input{font-variant-numeric:tabular-nums}
+body:has(#overlay:not([hidden])) #rideSpeed{display:none}
+#climate,#panel{overscroll-behavior:contain;scrollbar-width:thin}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important}
+}
+.handlebar #keys{display:none}
+#roomControls{display:none;position:fixed;top:93px;right:32px;gap:10px;flex-direction:column}
+.indoors:not(.shooting) #roomControls{display:flex}
+#roomControls button{min-height:42px;padding:10px 16px;font-size:14px}
+#roomControls #exitRoom,#goRoom{background:var(--gold);font-weight:650;color:#18394a}
+#exitRoom kbd,#goRoom kbd{border-color:#19405469}
+#goRoom{position:fixed;bottom:96px;left:50%;translate:-50% 0;min-height:47px;padding:10px 20px}
+:is(.indoors,.flying,.observing,.shooting) #goRoom,.indoors :is(#tour,#perspective,#mini,#rideBtn,#launch,#overview,#action,#jump,#steer,#journal,#funButton){display:none!important}
+
+body:has(#goRoom:not([hidden])):not(.indoors) #steer{bottom:153px}

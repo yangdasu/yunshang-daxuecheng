@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d3744"><meta name="description" content="走过风雨桥，骑车环游，乘无人机看贵州民族大学的四季。">
+<title>云上贵民 · 贵州民族大学四季漫游｜实景版</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231e4151'/%3E%3Cpath d='M8 30Q17 32 23 26Q32 31 41 26Q47 32 56 30L50 35H14ZM16 42H48M22 36V48M42 36V48M12 52Q32 44 52 52M17 21Q32 27 47 21M20 15Q32 20 44 15' fill='none' stroke='%23ffdd9c' stroke-width='4'/%3E%3C/svg%3E">
+<style>/*THEME*/</style>
+</head>
+<body class="opening">
+<main id="startMenu" aria-label="云上贵民主菜单">
+ <div class="brand"><div id="schoolLogo"><svg viewBox="0 0 64 64" class="badge" aria-hidden="true">
+ <circle cx="32" cy="32" r="30.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+ <circle cx="32" cy="32" r="27" fill="none" stroke="currentColor" stroke-dasharray=".9 2.1" stroke-width="1.35"/>
+ <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1">
+  <path d="M11 30Q18 31 23 26L26 27Q32 32 38 27L41 26Q46 31 53 30L47 34H17ZM15 38h34M19 34v9m26-9v9M25 34v8m14-8v8M16 46q16-6 32 0M23 50q9-4 18 0"/>
+  <path d="M20 21q12 5 24 0l-4 5q-8 3-16 0zM27 16a3 3 0 0 1 4-3 4 4 0 0 1 7 2 2 2 0 0 1 0 4H27a2 2 0 0 1 0-3Z"/>
+ </g>
+</svg><div><strong>贵州民族大学</strong><small>GUIZHOU MINZU UNIVERSITY</small></div></div>
+  <div class="wordmark">云上<span>贵民</span></div><b>YUNSHANG GUIMIN</b>
+ </div>
+ <button id="profile" aria-label="切换角色" disabled>
+  <span class="headshot"><img hidden id="avatarPic" alt="" draggable="false"></span>
+  <span class="person"><small>当前角色</small><strong id="currentRole"></strong></span>
+ </button>
+ <nav aria-label="开始游戏">
+  <div class="campus">贵州民族大学 · 四季漫游</div>
+  <button id="single" disabled>单人漫游<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M8 3L27 16 8 29Z"/></svg></button>
+  <button id="gateStart" disabled>从校门进入</button>
+  <button id="tourStart" disabled>建筑巡游</button>
+  <button id="settings" disabled>设置</button>
+  <div id="menuSeasons" role="group" aria-label="选择季节"></div>
+  <div id="resource" role="status">正在加载校园…</div>
+ </nav>
+ <div class="menuFoot">
+  <button id="guide" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21M12 6V21"/></svg>漫游指南</button>
+  <button id="version" disabled>版本信息 <span>v3.0</span></button>
+ </div>
+ <div class="stageSwitch">
+  <button id="stagePrev" aria-label="上一处背景" disabled><svg viewBox="0 0 20 20"><path d="M12 4L6 10 12 16"/></svg></button>
+  <div><small>展示场景</small><strong id="stageName" aria-live="polite">风雨桥</strong></div>
+  <button id="stageNext" aria-label="下一处背景" disabled><svg viewBox="0 0 20 20"><path d="M8 4L14 10 8 16"/></svg></button>
+ </div>
+</main>
+<canvas id="view" tabindex="0" aria-label="贵州民族大学校园漫游，按 H 打开指南"></canvas><div class="shade"></div>
+<div id="airNames" hidden aria-hidden="true"></div>
+<header><h1><svg viewBox="0 0 64 64" class="badge" aria-hidden="true">
+ <circle cx="32" cy="32" r="30.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+ <circle cx="32" cy="32" r="27" fill="none" stroke="currentColor" stroke-dasharray=".9 2.1" stroke-width="1.35"/>
+ <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1">
+  <path d="M11 30Q18 31 23 26L26 27Q32 32 38 27L41 26Q46 31 53 30L47 34H17ZM15 38h34M19 34v9m26-9v9M25 34v8m14-8v8M16 46q16-6 32 0M23 50q9-4 18 0"/>
+  <path d="M20 21q12 5 24 0l-4 5q-8 3-16 0zM27 16a3 3 0 0 1 4-3 4 4 0 0 1 7 2 2 2 0 0 1 0 4H27a2 2 0 0 1 0-3Z"/>
+ </g>
+</svg>云上贵民</h1><button id="here" title="查看地点介绍 (I)"></button></header>
+<button id="journal" class="glass" title="校园回忆 (J)"><i data-i="book"></i><span>校园回忆</span><b id="count">0 / 6</b><kbd>J</kbd></button>
+<div id="rideSpeed" hidden><span id="kmh">0</span> km/h</div><div id="tools"><button id="clock" title="季节、天气和时间 (T)" aria-expanded="false" aria-controls="climate"></button><button id="photo" title="专业相机 (O) · 快拍 (P)" aria-label="专业相机"></button><button id="gameSettings" title="游戏设置 (Esc)" aria-label="游戏设置"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M10 2h4l.6 2.7 2.2 1.2 2.6-.8 2 3.5-2 1.9v3l2 1.9-2 3.5-2.6-.8-2.2 1.2L14 22h-4l-.6-2.7-2.2-1.2-2.6.8-2-3.5 2-1.9v-3l-2-1.9 2-3.5 2.6.8 2.2-1.2Z"/><circle cx="12" cy="12" r="3.4"/></svg></button></div>
+<section id="climate" aria-label="环境与音乐" hidden>
+<div class="line"><strong>环境与音乐</strong><button id="clClose" aria-label="收起"></button></div>
+<div><div class="line caption">季节<label><input id="cycle" type="checkbox">每天换季</label></div>
+<div id="seasons" class="options"></div>
+<div class="line caption">天气<small id="forecast"></small></div>
+<div id="weather" class="options"></div></div>
+<div><div class="line caption"><label for="clTime">校园时间</label><output id="clRead"></output></div>
+<input id="clTime" type="range" min="0" max="1439" step="1" aria-label="校园时间">
+<div id="presets" class="options"></div>
+<div class="line caption">时间流速<small id="duration"></small></div>
+<div id="rates" class="options"></div></div>
+<div id="displaySettings"><div class="line caption">画质<label title="总览及巡游俯瞰楼名 (N)"><input id="showNames" type="checkbox" checked>俯瞰楼名</label></div>
+<div id="quality" class="options" role="group" aria-label="画质"><button>流畅</button><button>均衡</button><button>高清</button></div></div>
+<div id="bgmSettings">
+<div class="line caption"><label><input type="checkbox" id="bgmEnabled">背景音乐</label><small>贵山风铃 · 原创</small></div>
+<div class="line"><input type="range" id="bgmVolume" aria-label="音乐音量" min="0" max="100" value="40"><small id="bgmLevel"></small></div>
+</div>
+</section>
+<button id="overview">全校地形 <kbd>G</kbd></button><button id="perspective" title="切换第一和第三人称">第三人称 <kbd>C</kbd></button><button id="tour" title="建筑巡游 (R)" aria-keyshortcuts="R"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 9L12 3L21 9ZM3 20H21M5 17H19M6 11V16M10 11V16M14 11V16M18 11V16"/></svg>建筑巡游 <kbd>R</kbd></button>
+<button id="launch" title="从当前位置起飞 (B)"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8"><circle cx="5" cy="5" r="3.5"/><circle cx="19" cy="5" r="3.5"/><circle cx="5" cy="19" r="3.5"/><circle cx="19" cy="19" r="3.5"/><path d="M5 5L19 19M5 19L19 5"/><rect x="9" y="8" width="6" height="8" rx="2" fill="currentColor"/></svg>无人机 <kbd>B</kbd></button>
+<button id="rideBtn" class="glass" title="切换载具 (V)" aria-keyshortcuts="V" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><circle cx="5" cy="17" r="3.4"/><circle cx="19" cy="17" r="3.4"/><path d="M5 17h8l4-8M19 17 16 5h-3M10 17l-3-7M5 10h5"/></svg><span id="rideLabel">载具</span><kbd>V</kbd></button>
+<div class="flight glass" id="instrument"><span id="bearing"></span><span id="height"></span><span id="range"></span></div>
+<div class="flight" id="aim"></div>
+<div id="trackMark" hidden aria-hidden="true"></div>
+<div class="flight" id="flightMenu"><button class="glass" id="returnHome">返回步行 <kbd>Esc</kbd></button><button id="proFlight" class="glass">专业相机 <kbd>O</kbd></button><button class="glass" id="track" aria-pressed="false"><span>目标跟踪</span><kbd>L</kbd></button><button class="glass" id="gimbal"><span>垂直俯拍</span><kbd>F</kbd></button></div>
+<div class="flight" id="lift"><button class="glass" id="rise" title="按住上升 (E)"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><path d="M4 17L12 9L20 17M4 10L12 2L20 10"/></svg>上升</button><button class="glass" id="sink" title="按住下降 (Q)"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><path d="M4 7L12 15L20 7M4 14L12 22L20 14"/></svg>下降</button></div>
+<div class="flight glass" id="flightKeys"><span><kbd>WASD</kbd> 平移</span><span><kbd>E</kbd> 升 <kbd>Q</kbd> 降</span><span><kbd>Shift</kbd> 加速</span><span id="flightLook">拖动画面转向 · 滚轮变焦</span><span><kbd>P</kbd> 拍照</span></div>
+<section id="viewInfo"><div class="viewtext"><span id="vname"></span><span id="vnum"></span><span id="vdesc"></span></div><button id="prev" aria-label="上一处">‹</button><button id="nextView" aria-label="下一处">›</button><button id="viewZoomOut" class="zoomctl" hidden aria-label="缩小全景">−</button><button id="viewZoomReset" class="zoomctl" hidden aria-label="重置全景缩放">100%</button><button id="viewZoomIn" class="zoomctl" hidden aria-label="放大全景">＋</button><button id="mode"></button><button id="terrainMap">地图</button><button id="info">介绍</button><button id="land">到楼前</button><button id="leave">退出巡游</button></section>
+<button id="mini"  title="校园地图 (M)" aria-label="校园地图"><canvas id="radar" width="340" height="340"></canvas><span id="fold"></span></button>
+<div id="keys"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移动</span><span><kbd>Shift</kbd> 奔跑</span><span id="drag"></span><span><kbd>M</kbd> 地图</span></div>
+<div id="stick"><div id="knob"></div></div><button id="sprint">奔跑</button>
+<button id="action" hidden></button><div id="toast" role="status" aria-live="polite" hidden></div>
+<section id="proCamera" hidden aria-label="专业相机">
+ <div id="camStage"></div><div id="finder"></div>
+ <div id="camTop">
+  <button id="camExit" title="退出相机 (Esc)" aria-label="退出相机">×</button>
+  <b>PRO</b><strong id="camSource"></strong><span id="camAir"></span>
+  <button id="camActor"></button><button id="camTrack" hidden aria-pressed="false">跟踪</button><button id="camPitch"></button>
+  <button id="camGrid" title="三分构图线" aria-label="构图网格"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2V22 M16 2V22 M2 8H22 M2 16H22"/></svg></button>
+  <button id="camReset">重置</button>
+ </div>
+ <div id="camDock">
+  <div id="camControl">
+   <div id="camTabs">
+    <button data-tab="focal">等效焦距<b id="camMM"></b></button>
+    <button data-tab="ratio">画幅比例<b id="camAspect"></b></button>
+    <button data-tab="ev">曝光补偿<b id="camEV"></b></button>
+   </div>
+   <div id="camStops"></div>
+   <div id="camAdjustment"><button id="camLess" aria-label="减小">−</button><input type="range" id="camDial" step="1"><button id="camMore" aria-label="增大">+</button></div>
+  </div>
+  <div id="camCapture"><button id="camShutter" title="拍照 (P)" aria-label="拍照保存"></button><span id="camSize"></span></div>
+ </div>
+</section>
+<div id="overlay" hidden><article tabindex="-1" id="panel" role="dialog" aria-modal="true" aria-labelledby="title"><div><h2 id="title"></h2><button id="close" aria-label="关闭"></button></div><div id="content"></div></article></div>
+<button id="funButton" hidden><span id="funLabel"></span><kbd>K</kbd></button>
+<button id="goRoom" class="glass" hidden>进入阅览室 <kbd>E</kbd></button>
+<div id="roomControls">
+ <button id="deskLight" class="glass" aria-pressed="true">关闭灯光 <kbd>L</kbd></button>
+ <button id="windowSeat" class="glass">去窗边 <kbd>F</kbd></button>
+ <button id="exitRoom" class="glass">回到室外 <kbd>Esc</kbd></button>
+</div>
+<button id="jump" class="glass" aria-label="跳跃"><i data-i="jump"></i>跳跃</button>
+<div id="steer" class="glass" hidden><i data-i="arrow" id="steerIcon"></i><span id="guideText"></span><button id="auto">自动走</button><button id="endGuide" data-i="x" aria-label="结束导航"></button></div>
+<div id="flash"></div>
+<!--LICENSE-->
+<script>/*ASSEMBLY*/</script>
+</body></html>

@@ -1,0 +1,17 @@
+{
+  "reference": {
+    "name": "overview",
+    "x": 11870219.942268347,
+    "y": 3046719.247375675,
+    "w": 4096,
+    "h": 3072,
+    "px": 1.72,
+    "bbox": "11866697.3823,3044077.3274,11873742.5023,3049361.1674",
+    "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=11866697.3823,3044077.3274,11873742.5023,3049361.1674&bboxSR=3857&imageSR=3857&size=4096,3072&dpi=96&format=jpg&f=image"
+  },
+  "origin": [
+    106.61827454734915,
+    26.377603905243607
+  ],
+  "proj": "+proj=aeqd +lat_0=26.37760390524 +lon_0=106.61827454735 +ellps=WGS84 +units=m +no_defs"
+}

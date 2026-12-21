@@ -1,0 +1,500 @@
+/* Keep the thumb areas clear of the journal, route and photo controls. */
+@media(min-width:741px) and (max-width:1000px) and (pointer:fine){
+ #keys{gap:10px;font-size:12px}
+ #keys span:last-child{display:none}
+ #keys{left:55%}
+ #mini{width:115px;left:24px}
+ #journal,#funButton{left:24px}
+ #tools{right:16px}
+}
+@media(max-width:1170px){
+ .flying #flightKeys{bottom:22px;gap:9px}
+ #flightKeys span:last-child{display:none}
+}
+@media(max-width:1060px){.flying #flightKeys{display:none}}
+@media(max-width:920px){
+ #mapbar .zones button{padding:7px 10px}
+ #legend{font-size:11px}
+ .atlas:not(.expanded) #layout{grid-template-columns:minmax(0,1fr) 245px;gap:12px}
+}
+@media(max-width:860px) and (pointer:fine){
+ .flying #instrument{top:auto;bottom:98px}
+ .flying #flightMenu{top:90px}
+}
+@media(max-aspect-ratio:1/1){
+ #startMenu #schoolLogo{font-size:min(4.5vw,25px);width:auto;margin-bottom:2.3dvh}
+ #startMenu .brand .wordmark{font-size:min(8.5vw,5.1dvh)}
+ #startMenu .brand b{font-size:min(3.3vw,2.3dvh)}
+ #schoolLogo small{font-size:.37em}
+ #startMenu .campus{text-shadow:0 1px 4px #0d202c}
+ #startMenu{background:linear-gradient(90deg,#081c1d99,#0b212110 50%,transparent 65%),linear-gradient(0deg,#05181af5 2%,#06191b91 26%,transparent 48%,transparent 73%,#0b1f2bbb)}
+ .stageSwitch div{min-width:6em}
+}
+@media(pointer:coarse),(max-width:740px){
+ h1 .badge{width:34px;height:34px}
+ #here{margin-top:3px;font-size:12px}
+ #mini{width:92px;top:86px}
+ #journal,#funButton{font-size:12px;min-height:37px;padding:8px 11px;gap:5px;left:16px}
+ #journal{top:189px;margin-top:var(--top-shift,0px)}
+ #funButton{top:234px}
+ #funButton:before{width:9px;height:9px}
+ #journal b{font-size:12px}
+ #journal svg{width:16px;height:16px}
+ #journal kbd,#funButton kbd{display:none}
+ #stick,#knob,#jump{touch-action:none}
+ #jump{display:flex;right:calc(var(--right-hand) + 66px);bottom:calc(var(--thumb) + 13px);width:54px;height:54px;gap:1px;flex-direction:column;font-size:12px}
+ #jump svg{width:17px;height:17px}
+ #rideSpeed{bottom:var(--edge)}
+ #steer{bottom:max(16px,calc(var(--cutout-bottom) + 10px));padding:5px 7px 5px 11px;gap:7px}
+ #guideText,#auto{font-size:12px}
+ #auto{min-height:34px;padding:0 12px}
+ #steerIcon svg{width:17px}
+ #action,body:has(#steer:not([hidden]),#rideSpeed:not([hidden])) #action{bottom:calc(var(--thumb) + 126px)}
+ #toast{top:auto;bottom:calc(var(--thumb) + 136px);font-size:12px;padding:8px 13px;width:max-content}
+ body:has(#action:not([hidden])) #toast{bottom:calc(var(--thumb) + 185px)}
+ .shooting #toast{top:15%;bottom:auto}
+ #clock{white-space:nowrap}
+ #tools :is(#photo,#gameSettings){border-radius:50%}
+ #overlay:not(.expanded) article{border-radius:19px}
+ #panel h2{font-size:20px}
+ #panel .buttons>*{font-size:14px}
+ #viewInfo button{padding-inline:10px}
+ #flightMenu #proFlight{color:var(--gold)}
+ .flying #instrument{font-size:12px}
+ .observing #viewInfo{bottom:max(16px,calc(env(safe-area-inset-bottom) + 7px))}
+ #panel .bindings{grid-template-columns:1fr 1fr}
+ #camDial{margin-inline:6px}
+ #panel #snap{max-height:calc(100dvh - 225px)}
+}
+@media(max-width:530px) and (orientation:portrait){
+ #startMenu{--bottom:max(3.5dvh,calc(env(safe-area-inset-bottom) + 8px))}
+ #startMenu .brand .wordmark{margin-top:1.2em}
+ #startMenu .brand b{letter-spacing:.6em}
+ #startMenu nav{bottom:calc(var(--bottom) + max(10.5dvh,78px));font-size:min(8.9vw,4.85dvh)}
+ .menuFoot button{min-height:32px}
+ #resource{margin-top:.8em}
+ #schoolLogo small{font-size:.365em}
+ #tools{gap:5px;right:11px}
+ #mini{width:86px;top:85px}
+ #journal{top:182px}
+ #funButton{top:226px}
+ #journal,#funButton{padding:7px 9px;left:14px}
+ #journal span{font-weight:600}
+ #flightMenu{top:72px;gap:6px}
+ #steer{max-width:calc(100vw - 22px)}
+ #action{padding:11px 16px}
+ #here{max-width:48vw}
+ #stick{left:max(6.4vw,calc(var(--cutout-left) + 12px))}
+ body:not(.flying) #sprint{right:6.5vw}
+ #jump{right:calc(6.5vw + 68px)}
+ #camTop{gap:5px}
+ .shooting #lift{right:13px}
+ .shooting #stick{left:14px}
+ .observing #viewInfo{border-radius:17px;padding:12px 8px;gap:5px}
+ #viewInfo #vdesc{max-width:100%;white-space:normal}
+ #viewInfo button{font-size:12px;gap:2px;padding-inline:8px}
+ #viewInfo :is(#prev,#nextView){min-width:34px}
+ #toolTips{display:none}
+ #panel{padding:16px}
+ #panel .bindings{gap:6px;padding:10px}
+ .bindings span{font-size:12px;gap:5px}
+ .bindings kbd{font-size:11px;min-width:45px}
+ #panel .buttons{gap:7px;margin-top:14px}
+ #panel .buttons>*{min-height:44px;padding:9px 6px;gap:5px}
+ #panel .buttons svg{width:16px}
+ .memories{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .memory>span{padding:8px 9px 9px;font-size:14px}
+ .memory small{font-size:11px}
+ .memory img{aspect-ratio:1.96}
+ .memory>i{top:5px;left:5px;width:22px;line-height:22px;font-size:11px}
+ #seals{gap:7px}
+ #seals button{font-size:13px;min-height:115px;padding:12px 1px}
+ #pauseOptions button{font-size:14px}
+ #views button{font-size:13px}
+ #overlay.photo article{width:100%}
+ .photo #panel #title{font-size:16px;letter-spacing:0}
+}
+@media(max-width:365px) and (orientation:portrait),(max-height:670px) and (orientation:portrait) and (max-width:500px){
+ #journal span{display:none}
+ #journal{top:167px}
+ #funButton{top:210px}
+ #funButton:before{display:none}
+ #mini{width:75px}
+ #tools #clock{min-width:56px}
+ #stick{width:90px;height:90px}
+ #knob{width:36px;height:36px}
+ #jump{width:47px;height:47px;right:calc(5vw + 61px)}
+ body:not(.flying) #sprint{height:50px;width:50px;right:5vw}
+ #startMenu nav{bottom:calc(var(--bottom) + 68px)}
+ #startMenu .brand .wordmark{margin-top:.55em}
+ #steer{gap:5px}
+ #action,body:has(#steer:not([hidden]),#rideSpeed:not([hidden])) #action{bottom:calc(var(--thumb) + 98px)}
+ #panel .buttons>*{font-size:13px}
+ #panel .buttons svg{display:none}
+ #seals button{font-size:12px}
+ .observing #viewInfo button{font-size:11px;padding-inline:6px}
+ #viewInfo #prev,#viewInfo #nextView{min-width:28px;width:28px;font-size:18px}
+ .flying #instrument{font-size:11px}
+}
+@media(min-width:531px) and (max-width:780px) and (min-height:491px){
+ #mapbar #mapzoom{width:auto}
+ #mapbar #expandMap{min-width:48px;padding:0 8px;margin:0}
+ #mapbar .zones button{padding:7px}
+ #mapbar .zones,.atlas .finder{margin:0}
+ .atlas:not(.expanded) #layout{height:min(48dvh,460px);grid-template-columns:minmax(0,1fr) 212px}
+ #list .row{font-size:13px}
+ #list .row small,#legend span+span{display:none}
+}
+@media(max-width:650px) and (min-height:491px){
+ #overlay.atlas:not(.expanded) article{padding:13px;max-height:calc(100dvh - max(20px,var(--cutout-top,0px)) - max(20px,var(--cutout-bottom,0px)))}
+ #overlay.atlas:not(.expanded){padding: max(10px,var(--cutout-top,0px)) 9px max(10px,var(--cutout-bottom,0px))}
+ .atlas #content{display:flex;flex-direction:column;min-height:0}
+ #mapbar{display:grid;grid-template-columns:1fr auto;gap:7px 5px;margin:8px 0 10px}
+ #mapbar .zones{margin:0;padding:3px;gap:0;justify-content:space-between}
+ #mapbar .zones button{padding:7px 6px;font-size:12px;flex:1}
+ #mapbar #mapzoom{width:100%;grid-column:1/-1;justify-content:flex-end;padding:0 3px;background:#e7eeea}
+ #mapzoom #expandMap{margin-right:auto;min-width:58px;min-height:29px;font-size:12px;padding-inline:12px}
+ #mapzoom button{min-width:38px;min-height:35px}
+ #legend{display:none}
+ .atlas:not(.expanded) #layout{display:flex;flex-direction:column;height:auto;gap:11px}
+ .atlas:not(.expanded) .mapwrap{width:100%;flex:none;height:clamp(155px,min(58vw,29dvh),290px)}
+ .atlas:not(.expanded) .finder{width:100%;height:clamp(134px,25dvh,244px);margin:0}
+ #q{height:39px;font-size:16px}
+ .atlas #list{margin-top:7px;gap:2px}
+ #list .row{min-height:44px;padding:5px 7px 5px 4px;gap:9px}
+ #list .row i{font-size:12px;width:25px;height:25px}
+ #list .row small{display:block;font-size:11px;margin-top:1px}
+ .atlas #mapPick{flex-direction:column;align-items:stretch;gap:8px;padding-top:10px;margin-top:10px}
+ #mapPick>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:5px}
+ #mapPick strong{font-size:15px;letter-spacing:0}
+ #mapPick small{font-size:12px;margin:0}
+ #mapActions{gap:7px}
+ #mapActions button,#mapActions #goTo{font-size:13px;flex:1;min-width:0;min-height:43px;padding:9px 5px;gap:4px}
+ #panel #mapActions svg{width:16px}
+ .expanded #layout{flex:1}
+ .expanded .mapwrap{height:100%;flex:1}
+}
+@media(max-width:365px) and (min-height:491px){
+ #mapbar .zones button{font-size:11px;padding:6px 4px}
+ #mapActions button,#mapActions #goTo{font-size:12px}
+ #mapPick small{font-size:11px}
+ #mapPick strong{font-size:14px}
+ #panel #mapActions svg{display:none}
+ #mapbar #mapzoom button{min-height:32px}
+}
+@media(max-height:630px) and (orientation:landscape){
+ #panel{padding:16px 19px}
+ #overlay.atlas:not(.expanded) article{padding:12px 15px 10px}
+ #panel h2{font-size:19px}
+ #mapbar{margin:5px 0 7px;gap:5px}
+ #mapbar .zones button{padding:7px 9px}
+ #mapzoom button{min-width:34px;min-height:30px}
+ #mapzoom #expandMap{min-width:53px;padding:0 9px}
+ .atlas:not(.expanded) #layout{height:clamp(151px,calc(100dvh - 210px),410px);gap:12px}
+ .finder{margin-top:0}
+ #legend{display:none}
+ #q{padding-block:7px}
+ .atlas #list{margin-top:4px;gap:1px}
+ #list .row{min-height:42px;padding:4px 1px}
+ #mapPick{margin-top:8px;padding-top:8px}
+ #mapPick strong{font-size:15px}
+ #mapPick small{margin-top:0;font-size:12px}
+ #mapActions button,#mapActions #goTo{min-height:38px;min-width:105px;padding:6px 13px;font-size:13px}
+ #panel #snap{max-height:calc(100dvh - 162px)}
+ #rideSpeed{bottom:70px}
+ #action{bottom:74px}
+ .flying #flightKeys{display:none}
+}
+@media(max-height:490px) and (orientation:landscape){
+ #startMenu #schoolLogo{font-size:min(2.3vw,3.8dvh)}
+ #startMenu .brand .wordmark{font-size:6.3dvh}
+ #startMenu .brand b{font-size:max(9px,2.4dvh)}
+ #startMenu #resource{margin-top:.66em}
+ #startMenu nav{top:48%;font-size:min(4.4vw,7.36dvh)}
+ #startMenu .brand{top:max(10px,env(safe-area-inset-top))}
+ header{left:16px;top:12px}
+ header h1{font-size:20px;gap:6px}
+ h1 .badge{width:30px;height:30px}
+ #here{margin:0;min-height:22px;font-size:11px}
+ #tools{right:14px;top:11px}
+ #tools button{min-width:39px;height:39px}
+ #tools #clock{font-size:12px;gap:6px}
+ #mini{top:70px;left:14px;width:76px;bottom:auto;border-width:2px}
+ #mini span{width:27px;height:27px}
+ #mini svg{width:15px}
+ #journal,#funButton{left:101px;min-height:34px;font-size:11px;padding:7px 10px;gap:4px}
+ #journal{margin-left:env(safe-area-inset-left);top:70px}
+ #journal b{font-size:12px}
+ #funButton{top:111px}
+ #journal kbd,#funButton kbd{display:none}
+ #keys{display:none}
+ #steer{bottom:max(9px,calc(env(safe-area-inset-bottom) + 5px));padding:3px 6px 3px 10px}
+ #steerIcon svg{width:14px;height:14px}
+ #guideText{font-size:11px}
+ #auto{font-size:12px;padding-inline:9px;min-height:30px}
+ #jump{bottom:calc(var(--thumb) + 8px);right:calc(var(--right-hand) + 61px);width:48px;height:48px}
+ body:not(.flying) #sprint{bottom:calc(var(--thumb) + 8px);width:49px;height:49px}
+ #stick{bottom:var(--thumb);width:85px;height:85px}
+ #knob{width:37px;height:37px}
+ #action{bottom:max(10px,env(safe-area-inset-bottom));min-height:39px;padding:8px 13px}
+ body:has(#steer:not([hidden]),#rideSpeed:not([hidden])) #action{bottom:64px}
+ #rideSpeed{bottom:11px}
+ #flightMenu{top:62px}
+ #flightMenu button{padding-block:9px}
+ .flying #instrument{bottom:max(9px,calc(env(safe-area-inset-bottom) + 7px));font-size:11px}
+ .observing #viewInfo{bottom:max(9px,calc(env(safe-area-inset-bottom) + 4px));padding:6px 11px;width:auto;max-width:96vw;gap:6px}
+ .observing #viewInfo .viewtext{white-space:nowrap;margin:0 10px 0 3px}
+ .observing #vname{font-size:16px}
+ .observing #vnum{font-size:11px;margin-left:4px}
+ .observing #viewInfo button{font-size:12px;min-height:34px}
+ .observing #viewInfo #prev,.observing #viewInfo #nextView{font-size:20px}
+ .observing #viewInfo .zoomctl:not(#viewZoomReset){font-size:19px}
+ #toast{bottom:auto;top:11px;font-size:12px;max-width:39vw;padding:8px 14px}
+ #panel .bindings{grid-template-columns:repeat(3,1fr);padding:12px}
+ #panel .buttons{margin-top:10px}
+ .photo article{padding:10px 14px}
+ #panel #snap{max-height:calc(100dvh - 153px);margin-top:7px}
+ #panel .buttons>*{min-height:36px;padding-block:7px}
+ #panel .buttons,.photo #content .buttons{margin-top:8px}
+ .memories{gap:9px}
+ .memory img{aspect-ratio:2.36}
+ .memory>span{font-size:14px;padding:7px}
+ .memory small{font-size:11px;margin-top:0}
+ #seals button{min-height:98px;padding:6px;gap:3px}
+ #seals .seal{width:48px;height:48px;margin-bottom:2px}
+ #overlay.atlas:not(.expanded){padding:max(5px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
+ #overlay.atlas:not(.expanded) #panel{max-height:calc(100dvh - max(12px,env(safe-area-inset-top)) - max(10px,env(safe-area-inset-bottom)));padding:8px 13px}
+ #overlay.atlas #close{width:32px;height:32px}
+ .atlas:not(.expanded) #layout{height:max(114px,calc(100dvh - 184px));grid-template-columns:minmax(0,1fr) clamp(177px,31vw,272px)}
+ #mapbar{display:flex;flex-wrap:nowrap;margin:4px 0 8px;justify-content:space-between;gap:5px}
+ #mapbar .zones{gap:0}
+ #mapbar .zones button{font-size:12px;padding:6px 9px}
+ #mapbar #mapzoom{width:auto;padding:2px}
+ #mapzoom #expandMap{margin:0;min-width:48px;padding:0 7px;font-size:12px}
+ #mapzoom #mapZoomReset{width:49px;font-size:13px}
+ #mapzoom button{min-width:32px;min-height:30px}
+ .atlas #q{font-size:14px;padding-block:6px}
+ #list .row{min-height:36px;font-size:13px}
+ #list .row span{font-size:11px}
+ #list .row small{display:none}
+ #mapPick{margin-top:6px;padding-top:6px}
+ #mapPick strong{font-size:14px;line-height:1.28}
+ #mapPick small{font-size:11px}
+ #mapActions{gap:6px}
+ #mapActions button,#mapActions #goTo{min-height:37px;border-radius:12px}
+ .expanded #layout{min-height:0}
+ #camTop #camAir{font-size:11px}
+}
+@media(max-height:490px) and (max-width:700px) and (orientation:landscape){
+ #journal span{display:none}
+ #journal,#funButton{left:90px}
+ #funButton:before{display:none}
+ #mini{width:69px}
+ #mapbar .zones button{padding:6px 5px;font-size:11px}
+ #mapbar #mapzoom{gap:0}
+ #list .row{gap:5px}
+ #mapzoom button{min-width:29px}
+ #mapzoom #mapZoomReset{width:44px}
+ #mapActions #goTo,#mapActions button{padding:5px 9px}
+ #viewInfo #vnum{display:none}
+ .observing #viewInfo{width:max-content;gap:4px}
+ .observing #viewInfo button{padding-inline:8px}
+ .observing #viewInfo #vname{letter-spacing:1px}
+ .flying #flightMenu button{font-size:11px;padding-inline:7px}
+ #camTop button{padding-inline:5px}
+ #camControl{height:auto}
+ #camTabs button{gap:1px;font-size:10px}
+ #camTabs b{font-size:12px}
+ #camStops button{min-width:21px}
+ #camDial{margin-inline:4px}
+ #camDock{gap:6px}
+ #climate{width:calc(100vw - 24px);padding:10px 13px}
+ #climate .caption{margin-top:7px}
+ #camAir{display:none}
+}
+@media(max-height:365px) and (orientation:landscape){
+ #startMenu{--bottom:max(11px,env(safe-area-inset-bottom))}
+ #startMenu nav{font-size:6.7dvh}
+ #startMenu #resource{padding-block:.25em}
+ #startMenu .menuFoot button{min-height:28px}
+ #jump,body:not(.flying) #sprint{bottom:max(32px,calc(env(safe-area-inset-bottom) + 14px))}
+ body:not(.shooting) #stick{bottom:max(27px,env(safe-area-inset-bottom))}
+ #mapbar .zones button{padding-block:5px}
+ #camDock{padding-bottom:10px}
+}
+@media(max-height:490px) and (pointer:fine) and (min-width:741px){
+ #flightMenu{font-size:12px}
+ #flightMenu button{padding:9px;font-size:12px}
+ #flightMenu kbd{display:none}
+}
+@media(pointer:coarse),(max-width:850px){
+ #roomControls{top:calc(70px + var(--top-shift,0px));right:max(14px,env(safe-area-inset-right));gap:8px}
+ #roomControls button{min-height:39px;font-size:12px;padding:9px 13px}
+ #roomControls kbd,#goRoom kbd{display:none}
+ #goRoom{font-size:13px;bottom:calc(var(--thumb,70px) + 122px);padding:9px 14px;min-height:41px}
+}
+@media(max-height:490px){
+ #roomControls{top:62px;flex-direction:row;right:max(14px,env(safe-area-inset-right))}
+ #roomControls button{min-height:34px;font-size:12px;padding:8px 12px}
+ #roomControls kbd,#goRoom kbd{display:none}
+ #goRoom{bottom:max(14px,env(safe-area-inset-bottom))}
+}
+@media(pointer:coarse),(max-width:740px){
+ body:has(#goRoom:not([hidden])):not(.indoors) #steer{bottom:max(16px,calc(var(--cutout-bottom) + 10px))}
+}
+@media(max-height:490px){
+ body:has(#goRoom:not([hidden])):not(.indoors) #steer{bottom:9px}
+ body:has(#steer:not([hidden])) #goRoom{bottom:58px}
+}
+@media (max-width:850px) and (min-width:741px) and (min-height:491px) and (pointer:fine){
+ #tools{top:13px}
+ #roomControls{top:71px}
+ .flying #flightMenu{top:69px}
+}
+@media(pointer:coarse) and (min-width:851px) and (max-height:580px) and (min-height:491px){
+ #tour,#perspective,#overview,#launch,#rideBtn{right:19px;padding:8px 12px;font-size:13px}
+ #tour{top:73px}
+ #perspective{top:117px}
+ #overview{top:161px}
+ #launch{top:205px}
+ #rideBtn{top:249px}
+}
+@media(max-width:650px) and (max-height:650px) and (min-height:491px){
+ #overlay.atlas:not(.expanded) #panel{max-height:calc(100dvh - max(env(safe-area-inset-top),10px) - max(env(safe-area-inset-bottom),10px));padding:8px 11px}
+ .atlas:not(.expanded) #mapbar{margin:4px 0 5px;gap:4px}
+ .atlas:not(.expanded) #layout{gap:5px}
+ .atlas:not(.expanded) .mapwrap{height:clamp(124px,24dvh,156px)}
+ .atlas:not(.expanded) .finder{height:clamp(105px,23dvh,141px)}
+ .atlas:not(.expanded) #mapPick{margin-top:5px;padding-top:6px;gap:4px}
+ .atlas:not(.expanded) #mapActions button{min-height:37px}
+ #panel #list{margin-top:4px}
+ #panel #list .row{min-height:40px;padding-block:3px}
+ #q{height:35px}
+}
+
+/* 云上贵民 · 使用原菜单的起始线、倾斜字标与选中颜色 */
+#startMenu .brand .wordmark{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-weight:900;letter-spacing:.048em;-webkit-text-stroke:.025em;line-height:1.12;transform:skew(-9deg)}
+#startMenu .brand .wordmark span{margin-left:0}
+#startMenu .brand b{font:750 min(.97vw,1.65dvh)/1.34 Arial,sans-serif;letter-spacing:.249em;margin-top:.35em;color:#fcfff3}
+#startMenu:not(.ready) #menuSeasons,#startMenu.ready #resource{display:none}
+#menuSeasons{display:flex;gap:.18em;align-items:center;padding:.23em;font-size:clamp(14px,min(1.28vw,2.34dvh),44px);margin-top:1.25em;width:max-content;border:1px solid #dfefe34a;background:#062629a8;border-radius:.5em;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+#menuSeasons button:nth-child(1){--accent:#f8bed2}
+#menuSeasons button:nth-child(2){--accent:#d5f495}
+#menuSeasons button:nth-child(3){--accent:#ffce7b}
+#menuSeasons button:nth-child(4){--accent:#c4e6ff}
+#startMenu #menuSeasons button{font:650 1em/1.2 "PingFang SC","Microsoft YaHei",sans-serif;min-width:3.7em;min-height:2.19em;gap:.33em;border-radius:.29em;text-shadow:none;-webkit-text-stroke:0;letter-spacing:0;color:#f7f8f0;transform:none;transition:color .15s,background .15s}
+#menuSeasons svg{width:1.14em;height:1.14em;color:var(--accent)}
+#startMenu #menuSeasons button[aria-pressed=true]{background:var(--accent);color:#102d30;font-weight:800}
+#menuSeasons button[aria-pressed=true] svg{color:inherit}
+#startMenu #menuSeasons button:hover:not([aria-pressed=true]){color:var(--accent);background:#ffffff14}
+#startMenu #menuSeasons button:focus-visible{outline:2px solid white;outline-offset:1px}
+#weather button:disabled{opacity:.38;cursor:default;transform:none}
+@media(max-aspect-ratio:1/1){
+ #startMenu .brand b{font-size:min(2.32vw,1.46dvh);letter-spacing:.21em}
+ #menuSeasons{font-size:clamp(13px,min(3.12vw,1.85dvh),21px);margin-top:1.03em}
+ #startMenu #menuSeasons button{min-height:max(37px,2.36em)}
+}
+@media(max-height:540px) and (orientation:landscape){
+ #startMenu .brand b{font-size:clamp(7px,1.75dvh,11px);letter-spacing:.18em}
+ #menuSeasons{font-size:clamp(11px,min(1.91vw,3dvh),16px);margin-top:.67em}
+ #startMenu #menuSeasons button{min-height:max(28px,2.22em)}
+}
+@media(max-height:620px) and (orientation:portrait){
+ #menuSeasons{margin-top:.58em}
+ #startMenu #menuSeasons button{min-height:33px}
+}
+
+#mapbar #measureMap{font:600 13px "PingFang SC",sans-serif;white-space:nowrap;padding:0 9px;min-width:45px}
+#mapbar #measureMap[aria-pressed="true"]{background:#ac4935;color:white}
+#big.measuring{cursor:crosshair}
+@media (max-height:490px) and (orientation:landscape){
+ #mapbar #measureMap{font-size:11px;min-width:28px;padding-inline:4px}
+ #mapbar .zones button{padding-inline:5px}
+}
+#mapbar #inspectMap{font:600 13px "PingFang SC",sans-serif;white-space:nowrap;padding:0 9px;min-width:45px}
+#mapbar #inspectMap[aria-pressed=true]{background:#975633;color:white}
+#list .row.feature>i{flex:none;border-radius:8px;width:39px;font-size:11px;font-variant-numeric:tabular-nums}
+#list .row.feature>div{line-height:1.36;overflow-wrap:anywhere}
+#list .row.feature>span{font-size:12px}
+.atlas #mapPick.metrics>div:first-child{display:block}
+.atlas #mapPick.metrics small{line-height:1.42;color:#4d655e}
+#mapPick.ruler #mapActions{display:none}
+#mapPick.ruler{min-height:58px}
+@media(max-width:860px){
+ #mapbar #measureMap,#mapbar #inspectMap{font-size:12px;padding:0 6px;min-width:37px}
+ #mapbar .zones button{padding-inline:7px}
+ #mapbar #mapzoom{gap:2px}
+ #list .row.feature{gap:5px}
+ #list .row.feature>span{display:none}
+}
+@media(max-width:650px) and (orientation:portrait){
+ #mapbar #mapzoom{justify-content:space-between}
+ #mapbar #mapzoom #expandMap{margin-right:0;min-width:47px;padding-inline:6px}
+ #mapbar #mapzoom #mapZoomReset{width:51px}
+ #mapbar #mapzoom button{min-width:31px}
+ #mapbar .zones button{padding-inline:5px}
+ #mapPick.metrics small{font-size:11px;margin-top:2px}
+ #mapPick.ruler{min-height:80px}
+ #list .row.feature>span{display:block}
+}
+@media(max-width:710px) and (max-height:490px) and (orientation:landscape){
+ #mapbar .zones button{padding-inline:4px}
+ #mapbar #mapzoom{gap:0}
+ #mapbar #mapzoom button{min-width:28px}
+ #mapbar #measureMap,#mapbar #inspectMap{font-size:11px;min-width:27px;padding:0 3px}
+ #mapbar #mapzoom #expandMap{min-width:38px;padding-inline:4px}
+ #mapPick.metrics small{font-size:11px}
+ #mapPick.metrics button,#mapPick.metrics #goTo{min-width:68px;font-size:12px;padding-inline:7px}
+ #mapPick.ruler{min-height:39px}
+ #list .row.feature{font-size:12px}
+}
+
+#mapPick.metrics #landHere{color:#145847;background:#deeee5}
+#mapPick.metrics #landHere:hover{background:#d1e5d9}
+#mapPick.metrics #mapActions button{padding:8px 14px;min-width:88px}
+#mapPick.metrics #mapActions #guideTo{min-width:65px}
+#mapPick.metrics>div:first-child{min-width:0}
+#mapPick.metrics strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mapPick.metrics #mapActions{flex-shrink:0}
+#list .feature div[title]{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:910px),(max-height:560px){
+ #mapPick.metrics #mapActions{gap:5px}
+ #mapPick.metrics #mapActions button{min-width:65px;padding:5px 9px}
+ #mapPick.metrics #mapActions svg{display:none}
+ #mapPick.metrics #mapActions #guideTo{min-width:42px}
+ #mapPick.metrics small{font-size:11px}
+}
+@media(max-width:640px){
+ #mapPick.metrics #mapActions button{min-width:61px;flex:1;padding:4px 5px}
+ #mapPick.metrics #mapActions #guideTo{flex:.65}
+ #mapPick.metrics #chosenHint{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}
+@media(max-height:414px) and (orientation:landscape){
+ #mapPick.metrics>div:first-child{max-width:calc(100% - 208px)}
+ #mapPick.metrics #chosenHint{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}
+
+/* Gate picker on the opening screen and inside location cards. */
+#startMenu nav > button{line-height:1.22}
+#startMenu nav #gateStart{color:#fff}
+.gates #panel{width:min(100%,780px)}
+#gateGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:6px 0 14px}
+#gateGrid button{display:block;text-align:left;overflow:hidden;background:#e0ece6;color:#164c49;padding:0;border-radius:14px}
+#gateGrid button:is(:hover,:focus-visible){background:#16534e;color:white}
+#gateGrid img,.gateImage{display:block;width:100%;height:auto}
+.gateImage{border-radius:12px}
+#gateGrid span{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;font-size:16px;font-weight:650}
+.gates #content>small{color:#4e6b63}
+.query #q{min-width:0;flex:1}
+.query #gateFilter{flex:none;margin-left:6px;padding:0 10px;align-self:stretch;background:#195651;color:#fff;border-radius:12px;font-size:13px}
+@media(max-width:540px){
+ #gateGrid{gap:9px}
+ #gateGrid span{font-size:13px;padding:10px 7px}
+ #gateGrid button span svg{width:14px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ #startMenu nav > button{line-height:1.16}
+ #gateGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+ #gateGrid span{font-size:12px;padding:8px 6px}
+ #gateGrid button span svg{display:none}
+}

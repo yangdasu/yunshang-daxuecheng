@@ -1,0 +1,47 @@
+# 云上贵民
+
+[开始漫游](https://yangdasu.github.io/yunshang-guimin/) · [从校门进入](https://yangdasu.github.io/yunshang-guimin/#gates) · [下载离线网页与三维模型](https://github.com/yangdasu/yunshang-guimin/releases/latest)
+
+贵州民族大学贵山、百川双校区的非官方 3D 四季漫游。可以从风雨桥出发，也可以在首页选择贵山二号门、三号门或百川北门、东门。沿着步道找齐六件校园旧物，骑车去图书馆，或用无人机俯瞰两座校园。
+
+[![贵山三号门、二号门和百川北门、东门的春季实机画面](preview.jpg)](https://yangdasu.github.io/yunshang-guimin/#gates)
+
+## 开始体验
+
+使用支持 WebGL 2 的浏览器打开网页。页面大小约 36 MiB，已内嵌贴图与运行代码。离线版只需下载并打开 HTML 文件。存档保存在本机浏览器，换设备或从离线转到在线时，可在设置中导出、导入存档。
+
+| 操作 | 电脑 |
+| --- | --- |
+| 移动、奔跑、跳跃 | W A S D、Shift、空格 |
+| 环视 | 移动鼠标，单击画面释放或恢复，步行时按 Esc 打开设置 |
+| 切换第一、第三人称 | C |
+| 校园地图、搜索与步行指引 | M，点击「校门」可定位四处入口 |
+| 地点介绍、互动、回忆与盖章 | I、E、J、K |
+| 校园骑行、建筑巡游、全校地形 | V、R、G |
+| 无人机、专业相机、快拍 | B、O、P |
+| 四季、天气和时间 | T |
+
+手机用左侧摇杆移动，滑动画面环视，双指缩放。点小地图可以搜索建筑、选择落点或测距。
+
+## 模型下载
+
+[版本下载页](https://github.com/yangdasu/yunshang-guimin/releases/latest)提供单文件网页、四季 Blender 工程和独立春季 GLB。Blender 工程每季有 28 个相机，第 25 至 28 号分别从校外看贵山三号门、二号门、百川北门和东门。人物交互与实时天气在网页中体验。
+
+## 本地构建
+
+使用 Node.js 24 和 npm。首次安装依赖需要联网。
+
+```sh
+npm ci
+npm run build
+```
+
+产物为 `build/云上贵民.html`。执行 `npm run pages` 也会更新 GitHub Pages 使用的根目录 `index.html`。执行 `npm test` 运行浏览器回归测试。macOS 默认使用 Google Chrome，其他系统可设置 `BROWSER_PATH` 指向 Chrome 可执行文件。
+
+场景和交互代码在 `src/`，浏览器使用的空间数据、贴图在 `spatial/` 和 `tex/`。重建网页无需重新处理地形。部分素材生成脚本依赖本地字体和未随仓库分发的原始影像。
+
+## 复原说明与致谢
+
+场景参考[学校导览资料](https://www.gzmu.edu.cn/xxgk/tzgg/content_84530)、[原址相册](https://www.gmc.edu.cn/info/1027/28165.htm)与 Esri World Imagery 影像。建筑、道路、地形和校门细节含估算，门牌用于漫游导视。阅览室内部与旧物故事为创作设定。模型仅供漫游，实际通行请以校方公告为准。
+
+界面与部分功能沿用[云上贵财](https://github.com/yangdasu/yunshang-guicai)。网页使用 [Three.js](licenses/three.txt) 和 [fflate](licenses/fflate.txt)。

@@ -1,0 +1,114 @@
+/* 手册、地点、地图与存档。保留原作的纸色面板与青绿选中态。 */
+#overlay{z-index:6;-webkit-backdrop-filter:blur(6px)}
+#panel{max-height:calc(100dvh - 36px);min-width:0;scrollbar-color:#afc6bd transparent;border:1px solid #fffc}
+#panel>div:first-child{gap:12px}
+#close{flex-shrink:0}
+#close:hover,#pauseOptions button:hover,.buttons button:not(.primary):hover{background:#d9e6df}
+#panel :is(button,a,input):focus-visible{outline-color:#348684;outline-width:2px}
+#panel .primary,#panel .buttons a{font-weight:650;background:#185752;color:white}
+#panel :is(.primary,.buttons a):hover{background:#116b61}
+#panel p{font-size:14px;margin:14px 0;line-height:1.83}
+#panel small{line-height:1.55}
+#panel .primary{min-height:46px;padding:11px 15px}
+#panel button svg,#panel a svg{width:19px;height:19px}
+#panel .buttons{display:flex;gap:10px;align-items:stretch;margin-top:18px}
+.buttons>*{display:flex;align-items:center;justify-content:center;gap:8px;flex:1 1 0;width:auto;min-height:46px;margin:0;padding:10px 13px;text-decoration:none;border-radius:14px;background:#e7eeeb;color:#18474b;font-weight:600;white-space:nowrap}
+.print{margin:15px 0 11px;position:relative}
+.print img,#snap{display:block;border-radius:14px;width:100%}
+.print img{aspect-ratio:1.88;object-fit:cover}
+.print .seal{position:absolute;right:14px;bottom:12px;background:#fff9e8f2;box-shadow:1px 3px 11px #1d190e33}
+.about small{display:block;margin:5px 0 18px}
+.note #content>small{display:block;color:#18746a;font-weight:600;margin-top:13px}
+.note #content>p{margin-top:9px;font:500 17px/1.88 "Songti SC","STSong","Noto Serif CJK SC",serif;color:#2c4249}
+.photo article{width:min(94%,980px);padding:20px}
+#snap{object-fit:contain;max-height:calc(91dvh - 164px);max-width:100%;width:auto;margin:14px auto}
+.photo .buttons{max-width:480px;margin-inline:auto}
+.photo h2{font-size:19px;letter-spacing:.02em}
+.journal article,.records article{width:min(100%,690px)}
+.memories,#seals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.memory{position:relative;display:block;overflow:hidden;text-align:left;border-radius:14px;background:#eef0e8;border:1px solid #e2e6da}
+.memory img{width:100%;display:block;aspect-ratio:1.65;object-fit:cover}
+.memory:not(.got) img{filter:saturate(.57) brightness(.95)}
+.memory>i{position:absolute;top:9px;left:9px;font:650 12px/26px Arial;width:26px;background:#122e40e3;border-radius:50%;color:#fffaf1;text-align:center}
+.memory>span{display:block;padding:11px 13px 12px;font-weight:650;font-size:15px}
+.memory.got{background:#e3eee6}
+.memory.got>i{background:#287651;color:#fff}
+.memory small{display:flex;align-items:center;gap:4px;margin-top:3px;font-size:12px;font-weight:450}
+#panel .memory small svg{width:14px;height:14px}
+.memory:hover,#seals button:hover{box-shadow:inset 0 0 0 1px #69a298}
+#seals button{min-height:130px;padding:15px 4px;font-size:14px}
+#seals button:not(.inked) .seal{filter:grayscale(1);opacity:.43}
+#panel #seals .seal svg{width:27px;height:27px}
+#seals .inked small{color:#14735f;font-weight:600}
+#panel .print .seal svg{width:28px;height:28px}
+#views{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#eaf0ef;border-radius:13px;padding:4px}
+#views button{min-height:38px;font-size:14px;border-radius:10px}
+#views [aria-pressed=true]{background:#1a584f;color:#fff}
+.saveBtns{display:flex;justify-content:center;gap:16px;align-items:center}
+#pauseMenu .saveBtns button{font-size:13px;color:#396563;padding:0 9px;min-height:32px;font-weight:500;text-decoration:underline;text-underline-offset:4px}
+#saveHint:empty{display:none}
+#saveHint{color:#af4136;text-align:center}
+.help #panel{width:min(100%,710px)}
+.bindings{display:grid;grid-template-columns:repeat(3,1fr);gap:5px 7px;background:#e9efea;padding:15px;border-radius:14px;margin:14px 0 20px}
+.bindings span{display:flex;align-items:center;gap:10px;font-size:13px;line-height:1.5}
+.bindings kbd{min-width:52px;padding:5px 4px;background:#fffef7;border:1px solid #c0d5ce;color:#134c49}
+.keyGroup{margin:14px 0}
+.keyGroup b{color:#13564a}
+#panel .keyGroup p{margin:4px 0 0}
+#roles img{min-width:0}
+#panel #rides button{min-height:62px}
+#rides button{gap:6px}
+#rides button[aria-pressed=true]{box-shadow:0 0 0 2px #fff,0 0 0 3px #184449}
+#rides small{display:block}
+#overlay.atlas:not(.expanded) article{width:min(100%,1120px);padding:23px 25px 20px}
+.atlas #content{min-width:0}
+#mapbar{gap:7px 12px;margin:10px 0 15px}
+#mapbar .zones{margin:0;background:#e7eeea;gap:2px;border-radius:21px;flex-wrap:nowrap;padding:3px}
+#mapbar .zones button{font-size:13px;border-radius:18px;font-weight:550;padding:8px 15px;white-space:nowrap;background:transparent}
+#mapbar .zones button.sel{background:#174e55;color:#fff}
+#mapbar .zones button:not(.sel):hover{background:#d3e4dd}
+#mapzoom{border-radius:22px;flex-wrap:nowrap}
+#mapzoom button{min-width:35px;min-height:34px}
+#mapzoom #expandMap{font-weight:600;padding:0 15px}
+.atlas:not(.expanded) #layout{--height:clamp(316px,min(53dvh,49vw),550px);min-height:0;display:grid;grid-template-columns:minmax(0,1fr) min(292px,32%);height:var(--height);gap:19px}
+.mapwrap,.finder{display:flex;flex-direction:column;height:100%;min-height:0;min-width:0;box-sizing:border-box}
+.mapwrap{overflow:hidden}
+.mapwrap #big{width:100%;height:0;max-height:none;min-height:0;flex:auto;position:relative;background:#d3e2d9;margin:0;border-radius:15px}
+#legend{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:#54716c;line-height:1.55;margin-top:8px}
+.query{position:relative;display:flex;align-items:center;flex-shrink:0}
+.query svg{position:absolute;left:13px;width:18px;color:#698983;pointer-events:none}
+#q{padding-left:39px;outline-offset:1px}
+#q::placeholder{color:#6f8887}
+.atlas #list{flex:1;height:auto;min-height:0;display:flex;flex-direction:column;gap:4px;margin-top:10px;scrollbar-width:thin}
+#list .row{font-weight:600;font-size:14px;text-align:left;flex-shrink:0;min-height:53px;gap:9px;border:1px solid transparent;border-radius:12px;padding:8px}
+#list .row:hover{background:#edf2eb;transform:none}
+#list .row i{width:28px;height:28px}
+#list .row small{font-weight:400}
+#list .row span{font:500 12px/1.25 system-ui;white-space:nowrap}
+#list .row.sel{background:#e1ede6;border-color:#b5d4cc;color:#125649}
+#list .row.sel i{background:#175d55;color:white}
+#list .empty{text-align:center;padding:21px 0;font-size:14px}
+#list .empty button{color:#116859;text-decoration:underline;text-underline-offset:4px;margin:12px auto}
+#mapPick{border-top:1px solid #d8e2da;padding-top:16px;margin-top:15px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-shrink:0}
+#mapPick strong,#mapPick small{display:block}
+#mapPick strong{letter-spacing:.04em;font-size:17px}
+#mapPick small{font-size:13px;margin-top:3px}
+#mapActions{display:flex;align-items:stretch;gap:10px}
+#mapActions button{min-height:46px;white-space:nowrap;padding:9px 20px;min-width:128px;border-radius:14px;font-weight:600;margin:0;width:auto}
+#mapActions #guideTo{background:#e6eee8;color:#164f50}
+#mapActions #guideTo:hover{background:#dae8e0}
+#mapActions #goTo{min-width:168px}
+.expanded #layout{height:auto;display:flex;min-height:0;flex:1}
+.expanded .finder,.expanded #legend{display:none}
+.expanded .mapwrap{width:100%;max-height:none}
+.expanded #content{flex:1;min-height:0}
+#albumSeasons{display:flex;align-items:stretch;gap:4px;color:#365a59;padding:4px;border-radius:12px;background:#edf0e9;margin:0 0 14px}
+#albumSeasons button{flex:1;gap:6px;min-width:0;min-height:36px;font-weight:650;font-size:14px;border-radius:9px}
+#albumSeasons button[aria-pressed=true]{background:#205952;color:#fffef2}
+#albumSeasons button:hover{box-shadow:inset 0 0 0 1px #69a298;transform:none}
+#albumSeasons svg{width:16px;height:16px}
+@media(max-width:420px){
+ #albumSeasons{gap:2px;margin-bottom:10px}
+ #albumSeasons button{font-size:13px;gap:3px}
+ #albumSeasons svg{width:14px;height:14px}
+}
