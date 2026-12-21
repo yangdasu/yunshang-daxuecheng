@@ -119,7 +119,7 @@ export function panels(s,p,atlas,api,pics,save){
     btn('close','知道了','primary'))
  }
  function about(){
-  show('about','云上贵民 · v3.0',
+  show('about','云上贵民 · '+APP_VERSION,
     '<div class="print"><img alt="贵州民族大学风雨桥" src="'+scenePhoto(0,s.season)+'"></div>'+
     '<p>春天去风雨桥看花，盛夏到球场跑两圈，秋天在近悦湖畔捡银杏叶，冬天去图书馆自习。沿途有六处地标、六件旧物和六枚纪念印章。</p>'+
     '<p>界面和部分玩法沿用 Star Yang 的《云上贵财》v0.1.7。场景、学生与回忆故事为民大版制作，背景音乐《贵山风铃》由浏览器合成。</p>'+

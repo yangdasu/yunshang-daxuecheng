@@ -10,6 +10,11 @@ const file=process.argv[2]||path.join('build','云上贵民.html')
  try{
   assert.equal(await q.evaluate(()=>typeof window.snowTest),'undefined')
   assert.match(await q.title(),/^云上贵民/)
+  const version='v'+require('../package.json').version
+  assert.equal(await q.textContent('#version span'),version)
+  await click('#version')
+  assert.equal(await q.textContent('#title'),'云上贵民 · '+version)
+  await click('#close')
   assert.equal((await q.textContent('#menuSeasons [aria-pressed=true]')).trim(),'春')
   for(let i of [2,3,4,1]){
    await click('#menuSeasons button:nth-child('+i+')')
