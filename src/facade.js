@@ -110,30 +110,41 @@ export function roofTrim(b,w,d,h,kind,lower){
  }
 }
 
-// Original Huaxi gallery. The walls stay at the surveyed envelope and
-// the balcony fronts stand in front of the recessed glazing, above grade.
-export function residenceBay(b,x,y,span,H,index,level,warm){
- const hand=index%2?1:-1,w=span*.94,z=.68
- const low=y-.51*H
- const inner=x+hand*span*.154
- const bay=w*.651
- b.front(inner,y,.084,bay,H*.922,'#594f47','concrete',0,null,.44)
- b.front(inner,y-.16,.105,bay-.17,H*.741,warm?'#dec6aa':'#9eafba',warm?'warmglass':'bayglass',0,bayUV(0,index+level*3),.27)
- b.front(inner,low+.54,z,bay+.041,1.02,'#f2eee5','stone')
- b.plane(inner,low+1.055,z-.064,bay+.063,.171,pearl,'stone')
- b.plane(inner,low+.133,.363,bay+.067,.69,'#afa6a0','stone')
- b.front(inner,low+.091,z+.034,bay+.086,.192,'#cec7bb','concrete')
- b.front(inner,low+1.274,z-.036,bay,.064,steel,'metal')
- b.front(inner,low+1.148,z-.043,.038,.245,steel,'metal')
- // Narrow paired utility windows between adjoining balconies.
- const pier=x-hand*span*.318
- b.front(pier,y,z+.056,span*.355,H+.014,'#c96e54','bricks')
- for(const side of [-1,1]){
-  const a=pier+side*span*.1775
-  b.quad([a,low,0],[a,low,z+.056],[a,low+H,z+.056],[a,low+H,0],'#ad765f','bricks',null,true)
+// Paired balconies and brick utility bays on the former Huaxi campus.
+// The wall frame is the back of the recess. Only upper floors project.
+export function residenceBay(b,x,y,span,H,index,level,warm,last,end){
+ const hand=index%2?1:-1,low=y-.54*H,high=low+H,z=1.17
+ const pierWidth=span*.352,opening=span-pierWidth
+ const inner=x+hand*pierWidth/2,pier=x-hand*opening/2
+ const back=0.09,left=inner-opening/2,right=inner+opening/2
+ b.front(inner,low+H/2,back,opening,H,'#8b837a','concrete',0,null,.32)
+ b.front(inner,low+H*.462,.109,opening-.24,H*.794,warm?'#dec6aa':'#acbcc9',warm?'warmglass':'bayglass',0,bayUV(0,index+level*3),.25)
+ b.front(inner,low+H*.462,.127,.063,H*.794,pearl,'metal')
+ b.front(inner,low+H*.717,.133,opening-.24,.065,pearl,'metal')
+ // Each pair shares a partition. Close the free end of an odd run too.
+ if(hand<0){
+  b.front(left+.055,low+H/2,z+.017,.11,H,pearl,'stone')
+  b.front(left+.11,low+H/2,z/2,z,H,'#deddd5','stone',Math.PI/2)
+  b.front(left,low+H/2,z/2,z,H,'#deddd5','stone',-Math.PI/2)
  }
- b.front(pier,y+.137,z+.072,.556,1.521,'#ede2ce','stone')
- b.front(pier,y+.143,z+.086,.409,1.386,'#bac9d4','glass',0,[0,0,.21,0,.21,.5,0,.5])
- b.front(pier,y+.456,z+.098,.445,.05,pearl,'metal')
- b.quad([inner-bay/2,low+H,.044],[inner+bay/2,low+H,.044],[inner+bay/2,low+H,z],[inner-bay/2,low+H,z],'#b6ad9c')
+ if(end&&hand>0)b.box(right-.051,low+H/2,z/2,.102,H,z+.02,pearl,'stone')
+ b.plane(inner,low+.13,z/2,opening,z,'#afa6a0','stone')
+ b.quad([left,high-.06,back],[right,high-.06,back],[right,high-.06,z],[left,high-.06,z],'#beb6a7')
+ b.front(inner,low+.034,z,opening,.192,'#d2cfc3','concrete')
+ b.front(inner,low+.565,z-.012,opening,.883,'#fffef6','stone',0,null,.11)
+ b.plane(inner,low+1.009,z-.067,opening,.183,pearl,'stone')
+ b.front(inner,low+1.217,z-.049,opening,.052,'#c1c5bf','metal')
+ b.plane(inner,low+1.245,z-.067,opening,.059,pearl,'metal')
+ for(let k of [-1,0,1])b.front(inner+k*opening*.395,low+1.11,z-.072,.042,.222,zinc,'metal')
+ const material=last?'stone':'bricks'
+ b.front(pier,low+H*.5,z+.026,pierWidth,H,last?'#fffcf4':'#fff4ea',material)
+ for(const side of [-1,1]){
+  const a=pier+side*pierWidth/2
+  b.front(a,low+H*.5,(z+.026)/2,z+.026,H,last?pearl:'#e4d4c7',material,side*Math.PI/2)
+ }
+ b.front(pier,y+.137,z+.041,.589,1.56,'#ede2ce','stone')
+ b.front(pier,y+.143,z+.055,.438,1.411,'#bac9d4','glass',0,[0,0,.21,0,.21,.5,0,.5])
+ b.front(pier,y+.456,z+.068,.445,.05,pearl,'metal')
+ b.plane(pier,y-.566,z+.107,.612,.169,pearl,'stone')
+ b.front(pier,y-.603,z+.191,.612,.076,'#d6d5d0','stone')
 }

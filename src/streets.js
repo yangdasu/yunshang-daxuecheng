@@ -1,3 +1,4 @@
+import {clearOfJunction} from './junctions.js'
 import {nearCrossing} from './crossings.js'
 // Details follow the grade of the visible triangulation. Ornament, pole spacing
 // and planting species are interpreted from street and aerial photography.
@@ -62,22 +63,12 @@ export function streets(b){
    if(l<.02)continue
    const c=dx/l,s=dz/l
    function xy(t,off=0){return [ax+t*c-s*off,az+t*s+c*off]}
-   const clear=(p,r)=>data.lines.every(o=>{
-    if(o===d||o.t||o.k==='walk')return true
-    for(let k=1;k<o.p.length;k++){
-     const [x,z]=o.p[k-1],u=o.p[k][0]-x,v=o.p[k][1]-z,R=o.w*.5+r
-     if(Math.abs(x-p[0])>Math.abs(u)+R||Math.abs(z-p[1])>Math.abs(v)+R)continue
-     const t=Math.max(0,Math.min(1,((p[0]-x)*u+(p[1]-z)*v)/(u*u+v*v||1)))
-     if((x+u*t-p[0])**2+(z+v*t-p[1])**2<R*R)return false
-    }
-    return true
-   })
    for(;drain<=distance+l;drain+=primary?32.47:service?51.5:41.1){
     const t=drain-distance
     if(d.n==='北门内环路'&&drain<55)continue
     for(const side of sides){
      const u=side*(d.w*.5-.253),p=xy(t,u)
-     if(!clear(p,1.63)||nearCrossing(...p,3.8))continue
+     if(!clearOfJunction(d,p,1.63)||nearCrossing(...p,3.8))continue
      if(surface(...p,true)!=='asphalt')continue
      // Every corner follows the actual grade, including the slots.
      const point=(m,q,h)=>{
@@ -92,7 +83,7 @@ export function streets(b){
    }
    for(;manhole<=distance+l;manhole+=93.343){
     const p=xy(manhole-distance,(j%2?-1:1)*d.w*.207)
-    if(!clear(p,1)||nearCrossing(...p,3.8))continue
+    if(!clearOfJunction(d,p,1)||nearCrossing(...p,3.8))continue
     if(surface(...p,true)!=='asphalt')continue
     const point=(r,k,h)=>{
      const x=p[0]+r*cs((k+.5)*pi/8),z=p[1]+r*sn((k+.5)*pi/8)
@@ -104,13 +95,16 @@ export function streets(b){
     }
    }
    for(let r of sides){
-    const steps=Math.max(1,Math.ceil(l/4.8))
+    // Short edge strips terminate at the mouth of the side street.
+    // Sample the inside edge as well as the centre at changes of grade.
+    const steps=Math.ceil(l/1.24),U=r*(d.w*.5-.132),width=service?.148:.221
     for(let k=0;k<steps;k++){
-     const t=k*l/steps,U=r*(d.w*.5-.132)
+     const t=k*l/steps,end=(k+1)*l/steps,p=xy((t+end)*.5,U)
      if(d.n==='北门内环路'&&distance+t<52)continue
-     if(!clear(xy(t+.5*l/steps,U),2.13))continue
-     if(surface(...xy(t+.5*l/steps,U),true)!=='asphalt')continue
-     ribbon(b,xy(t,U),xy(t+l/steps,U),service?.148:.221,service?'#858781':'#94928b',.014)
+     if(!clearOfJunction(d,p,.32+(end-t)/2)||nearCrossing(...p,2.81))continue
+     if(![t,(t+end)*.5,end].every(a=>surface(...xy(a,U),true)==='asphalt'&&
+        surface(...xy(a,U-r*width/2),true)==='asphalt'))continue
+     ribbon(b,xy(t,U),xy(end,U),width,service?'#858781':'#94928b',.017)
     }
    }
    distance+=l

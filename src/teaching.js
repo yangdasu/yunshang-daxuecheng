@@ -22,6 +22,17 @@ function sash(b,x,y,z,w,h,i,extra=0){
 }
 function bay(b,x,base,z,w,H,j,i,deep=false,end=false){
  const y=base+H*(j+.56),tall=H*(j?.506:.55)
+ // Returns around the window and a recessed head below the lintel.
+ const outer=z+.217,back=z+.071
+ for(const side of sides){
+  const edge=x+side*(w/2+.034)
+  b.front(edge,y,(back+outer)/2,outer-back,tall+.055,'#b6aa98','stone',-side*pi/2)
+  b.front(edge+side*.044,y,outer,.091,tall+.108,plaster,'limestone')
+  b.front(edge+side*.089,y,(back+outer)/2,outer-back,tall+.065,'#d2c9b4','stone',side*pi/2)
+ }
+ const top=y+tall/2+.027,l=x-w/2-.123,r=x+w/2+.123
+ b.quad([l,top,back],[r,top,back],[r,top,outer],[l,top,outer],'#a69c90','stone')
+ b.front(x,top+.044,outer,w+.247,.09,plaster,'limestone')
  if(j!==0){
   b.front(x,y-tall*.5-.426,z+.024,w+.07,.86,red,'stucco',0,[0,0,w/2,0,w/2,.7,0,.7],.195)
   b.front(x,y-tall*.5-.836,z+.049,w+.12,.073,'#d59273')

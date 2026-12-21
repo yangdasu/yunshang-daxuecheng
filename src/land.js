@@ -1,4 +1,5 @@
-import {paintCrossings,nearCrossing} from './crossings.js'
+import {laneDashes} from './junctions.js'
+import {paintCrossings} from './crossings.js'
 import * as T from 'three'
 import {unzlibSync} from 'three/examples/jsm/libs/fflate.module.js'
 import vergeShade from '../spatial/verge-shade.json'
@@ -101,7 +102,7 @@ function strip(b,one,two,width,color,id='plain',yOffset=.027){
   a=d;c=e
  }
 }
-function course(p){
+export function course(p){
  let L=[0],i=0
  for(let j=1;j<p.length;j++)L.push(L[j-1]+Math.hypot(p[j][0]-p[j-1][0],p[j][1]-p[j-1][1]))
  function pos(s,d=0,y=null){
@@ -242,31 +243,29 @@ export function roads(b){
   if(d.k==='highway'){b.zone('11 贵阳南环高速｜高架桥');viaduct(b,d);b.zone('10 校外道路');continue}
   if(d.t||!['boulevard','street','road'].includes(d.k))continue
   const [len,pt]=course(d.p)
-  let big=d.k==='boulevard'
+  if(d.k!=='boulevard'){
+   for(const dash of laneDashes(d,len,pt)){
+    for(let j=1;j<dash.length;j++)strip(b,dash[j-1],dash[j],.109,'#e6ca8d')
+   }
+   continue
+  }
   for(let s=0;s<len-.1;s+=4.1){
    let end=Math.min(len,s+4.1),width=d.w
-   if(d.n==='北门内环路'&&s<54)continue
-   if(big){
-    const [mx,mz]=W.local(...pt((s+end)*.5))
-    if(Math.abs(mx+60)<25&&Math.abs(mz+172)<22)continue
-    if((d.n==='思雅路'||d.n==='思雅路南段')&&(d.n==='思雅路'?len-s<2.35:s<2.35))continue
-    let w=width>=29?1.3:.91
-    strip(b,pt(s),pt(end),w*2,'#8b9f67','meadow',.075)
-    for(let j of [-1,1]){
-     strip(b,pt(s,j*(w+.01)),pt(end,j*(w+.01)),.24,'#d9d6c9','stone',.123)
-     strip(b,pt(s,j*(w+.44)),pt(end,j*(w+.44)),.148,'#f6df9c')
-     strip(b,pt(s,j*(width/2-.41)),pt(end,j*(width/2-.41)),.13,white)
-     if(Math.round(s/4.1)%2===0)for(let k=1;k<=2;k++)strip(b,pt(s,j*(w+k*(width/2-1-w)/3)),pt(end,j*(w+k*(width/2-1-w)/3)),.145,white)
-    }
-    if(Math.round(s/4.1)%2===0&&s>16&&s<len-15){
-     let [x,z]=pt(s),y=surface(x,z)
-     b.pole(x,y+1.18,z,.087,2.36,ink,'wood',.056,6)
-     for(let j=0;j<3;j++)b.card(x,y+1.3,z,2.56,2.7,j*pi/3,'needles',.083)
-    }
-   }else if(s>11&&end<len-11&&width>7.25){
-    const q=pt((s+end)*.5)
-    if(Math.round(s/4.1)%2===0&&!nearCrossing(...q,5.37)&&surface(...q,true)==='asphalt')
-     strip(b,pt(s),pt(end),.109,'#e6ca8d')
+   const [mx,mz]=W.local(...pt((s+end)*.5))
+   if(Math.abs(mx+60)<25&&Math.abs(mz+172)<22)continue
+   if((d.n==='思雅路'||d.n==='思雅路南段')&&(d.n==='思雅路'?len-s<2.35:s<2.35))continue
+   let w=width>=29?1.3:.91
+   strip(b,pt(s),pt(end),w*2,'#8b9f67','meadow',.075)
+   for(let j of [-1,1]){
+    strip(b,pt(s,j*(w+.01)),pt(end,j*(w+.01)),.24,'#d9d6c9','stone',.123)
+    strip(b,pt(s,j*(w+.44)),pt(end,j*(w+.44)),.148,'#f6df9c')
+    strip(b,pt(s,j*(width/2-.41)),pt(end,j*(width/2-.41)),.13,white)
+    if(Math.round(s/4.1)%2===0)for(let k=1;k<=2;k++)strip(b,pt(s,j*(w+k*(width/2-1-w)/3)),pt(end,j*(w+k*(width/2-1-w)/3)),.145,white)
+   }
+   if(Math.round(s/4.1)%2===0&&s>16&&s<len-15){
+    let [x,z]=pt(s),y=surface(x,z)
+    b.pole(x,y+1.18,z,.087,2.36,ink,'wood',.056,6)
+    for(let j=0;j<3;j++)b.card(x,y+1.3,z,2.56,2.7,j*pi/3,'needles',.083)
    }
   }
  }

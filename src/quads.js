@@ -226,16 +226,28 @@ function colonnade(b,x,z,h){
  b.box(x,-.026,z,1.33,.27,1.33,'#bfab94','stone')
  b.box(x,.114,z,1.38,.064,1.38,'#e1c7a6','limestone')
  b.ao(x,.006,z,2.61,2.63,.68)
- b.pole(x,h*.5,z,.382,h,'#d6b68c','stone',.327,14)
+ // A tapered shaft with shallow concave flutes, not separate bars.
+ const base=.841,neck=h-1.065,n=16
+ const point=(i,k,y)=>{
+  const a=2*pi*(i+k/4)/n
+  const r=(.399-.048*(y-base)/(neck-base))-(k===2?.019:k===1||k===3?.012:0)
+  return [x+r*cs(a),y,z+r*sn(a)]
+ }
+ for(let i=0;i<n;i++)for(let k=0;k<4;k++){
+  b.quad(point(i,k,base),point(i,k,neck),point(i,k+1,neck),point(i,k+1,base),
+   k===0||k===3?'#e6bf91':'#d8af82','stone',[0,0,0,1.5,.025,1.5,.025,0])
+ }
+ b.pole(x,h-.663,z,.361,.88,'#d9b589','stone',.396,24)
  b.rect(x,z,1.38,1.38,'圆柱门廊',h+.129,-.56)
  for(let [y,ht,r,R]of [[.085,.486,.612,.597],[.411,.215,.573,.484],[.545,.107,.49,.477],[.689,.206,.464,.413],[.805,.097,.418,.418],[h-1.01,.181,.404,.42],[h-.61,.58,.363,.562],[h-.371,.101,.597,.597],[h-.194,.244,.61,.686]]){
   b.pole(x,y,z,r,ht,'#dabd99','stone',R,14)
  }
  b.box(x,h-.074,z,1.351,.161,1.34,'#cfb18a','stone')
- for(let i=0;i<10;i++){
-  let a=pi*.2*i,X=.356*cs(a),Z=.356*sn(a)
-  b.bar([x+X*1.054,.849,z+Z*1.054],[x+X*.931,h-1.09,z+Z*.931],.034,'#ad8e6d','stone')
+ for(const [y,r] of [[.379,.601],[.622,.488],[h-1.103,.401],[h-.472,.586],[h-.298,.614]]){
+  b.pole(x,y,z,r,.054,'#b89269','stone',r+.013,24)
+  b.pole(x,y+.053,z,r+.014,.058,'#f3d4a9','stone',r+.012,24)
  }
+
 }
 export function eastCourt(b,def,doors){
  if(!def.court)return
@@ -338,6 +350,14 @@ function porchDetails(b,treads,L,z,y){
  }
  b.plane(0,top+.003,1.49,9.48,1.22,'#57504b','concrete')
  for(let i=-4;i<=4;i++)b.plane(0,top+.005,1.49+i*.13,9.41,.031,'#847965','metal')
+ // Return fascia and coping run the full depth of both exposed ends.
+ for(const s of sides){
+  b.box(s*(L*.5+.1),y+.497,z*.5,.109,.943,z+.22,'#ccb99b','stone')
+  for(let k=1;k<5;k++)b.front(s*(L*.5+.162),y+.497,k*z/5,.027,.934,joint,'plain',s*pi/2)
+  b.box(s*(L*.5-.136),y+1.607,z*.5,.287,.824,z-.11,buff,'limestone')
+  b.box(s*(L*.5-.136),y+2.036,z*.5,.354,.094,z-.08,stone,'stone')
+  b.plane(s*(L*.5-.136),y+2.093,z*.5,.357,z-.078,snow,'snow')
+ }
  // Downlights set into the underside of each entry canopy.
  for(const s of sides)for(const j of [-1,0,1]){
   const x=j*L*.27,t=z*.48+s*(z*.5-.98)

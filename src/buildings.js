@@ -506,6 +506,43 @@ export function dongqing(b){
  }
  b.origin(null)
 }
+// The old exhibition hall photograph shows glazing wrapping the corner,
+// with a taller recessed central bay on the flank. The second flank is
+// mirrored. Keep the side glazing closed, with no new walkable entrance.
+function museumFlank(b,H,s){
+ const stone='#ffefd5',frame='#293e55',rim='#526679'
+ b.frameAt(20.6*s,H,0,s*pi/2)
+ b.box(0,.164,0,44.92,.39,.356,'#ada89d','stone')
+ for(const end of signs){
+  const span=14.94,x=end*15.13
+  b.front(x,7.425,.102,span,14.15,'#d5e7ff','lakeGlass',0,[0,0,1,0,1,1,0,1],.095)
+  for(let i=0;i<=10;i++){
+   const u=x+(i/10-.5)*span
+   b.box(u,7.427,.147,.056,14.198,.083,frame,'metal')
+   for(let j=1;j<8;j++)b.front(u,.35+j*1.769,.201,.109,.089,'#8b9cab','metal')
+  }
+  for(let j=0;j<=8;j++)b.box(x,.35+j*1.769,.13,span,.047,.053,rim,'metal')
+  b.box(x,14.812,.085,span+.068,.576,.306,stone,'goldenTile')
+  b.box(x,15.14,.166,span+.184,.093,.314,'#ede9dd','stone')
+  // Return strip between the central frame and each corner.
+  b.front(end*6.965,7.57,.084,1.422,14.92,'#cbdff5','lakeGlass',0,[.43,0,.55,0,.55,1,.43,1])
+  for(let j=1;j<=3;j++)b.front(end*6.965,3.61*j,.12,1.42,.089,frame,'metal')
+  b.box(end*4.932,7.655,.121,2.941,15.416,.478,stone,'goldenTile')
+  b.box(end*6.392,7.66,.366,.058,15.321,.067,'#c7ad8c','metal')
+  for(let i=1;i<12;i++)b.front(end*4.932,i*1.287,.365,2.92,.025,'#ab9173')
+  b.box(end*3.446,7.78,.185,.143,14.63,.386,'#bea287','stone')
+  b.box(end*4.932,.275,.161,2.998,.571,.55,'#b2aba0','stone')
+ }
+ b.box(0,14.409,.122,6.974,1.907,.478,stone,'goldenTile')
+ b.box(0,15.394,.117,12.991,.126,.602,'#d5c8af','stone')
+ b.plane(0,15.468,.117,13.025,.619,white,'snow')
+ b.front(0,6.823,.081,6.804,13.371,'#c0d0da','lakeGlass',0,[0,0,.66,0,.66,1,0,1])
+ b.box(0,3.352,.134,6.82,.473,.403,'#efe3cb','stone')
+ for(let i=-2;i<=2;i++)b.box(i*1.138,6.82,.129,.081,13.32,.09,frame,'metal')
+ for(let i=1;i<=6;i++)b.box(0,3.568+i*1.63,.179,6.805,.056,.051,rim,'metal')
+ for(let end of signs)b.box(end*1.679,1.716,.177,.278,3.147,.366,'#d7c9b2','stone')
+ b.frameAt(0,0,0)
+}
 export function history(b){
  b.origin(museumSite);b.zone('04 校史馆、博物馆｜金色石墙与红门')
  const H=steps(b,0,32,.4,.125,6,20,12)
@@ -516,7 +553,14 @@ export function history(b){
   glassFrame(b,13.94*s,H+7.34,23.39,11.32,14.19,'skyglass',7)
   for(let j=0;j<=8;j++)b.box(13.94*s,H+j*1.71,23.51,11.35,.042,.064,'#596e7c','metal')
   for(let j=0;j<=2;j++)b.front(7.46*s,H+2.75+j*3.55,22.45,1.035,2.48,white,'glass')
-  b.front(20.69*s,H+7.615,0,40.31,14.13,white,'glass',s*pi*.5)
+  museumFlank(b,H,s)
+  // Join both faces at a slim corner post.
+  b.front(s*20.17,H+7.34,23.424,1.164,14.19,white,'lakeGlass',0,[.898,0,1,0,1,1,.898,1])
+  b.front(s*20.702,H+7.34,22.992,.884,14.19,'#d5e7ff','lakeGlass',s*pi/2,[0,0,.069,0,.069,1,0,1])
+  b.box(s*20.737,H+7.347,23.437,.127,14.27,.129,'#34485c','metal')
+  b.box(s*20.305,H+14.822,22.871,1.036,.767,1.424,'#ffefd5','goldenTile')
+  b.box(s*20.233,H+.109,22.946,1.186,.312,1.097,'#b2aba0','stone')
+  for(let j=1;j<=8;j++)b.box(s*20.166,H+j*1.71,23.508,1.24,.042,.064,'#596e7c','metal')
  }
  b.front(-6.148,H+2.545,27.953,1.067,3.48,white,'gateGold')
  for(let j of signs){
@@ -581,7 +625,7 @@ function floorFace(b,def,a,d,lo,hi){
  const dorm=['dorm','red','high'].includes(style),brick=style==='red'||style==='high'
  const school=style==='school',gym=style==='gym',temp=style==='change',admin=def.id==='B01'
  const gable=school&&def.c==='贵山',villa=style==='dorm',lab=style==='lab'
- const tint=brick?'#c87054':admin?'#e7d3be':temp?'#bbb5ab':style==='dining'?'#ede2d3':gym?'#c2ccd1':dorm?'#f3f1ee':gable?'#fffefd':lab?'#f7fafa':'#f1e8d7'
+ const tint=style==='red'?'#fff5ef':brick?'#c87054':admin?'#e7d3be':temp?'#bbb5ab':style==='dining'?'#ede2d3':gym?'#c2ccd1':dorm?'#f3f1ee':gable?'#fffefd':lab?'#f7fafa':'#f1e8d7'
  const wall=brick?'bricks':gable||lab?'limestone':'stone',below=lo?.012:1.55
  b.frameAt((a[0]+d[0])*.5,def.y+base,(a[1]+d[1])*.5,theta)
  b.front(0,(h-below)*.5,0,w+.006,h+below,tint,wall,0,[0,lo,w/4,lo,w/4,hi,0,hi],lo?.03:.14)
@@ -624,7 +668,7 @@ function floorFace(b,def,a,d,lo,hi){
   }
   if(brick&&!shortEnd&&(style!=='red'||!j)){
    b.front(0,Y,.032,w-.58,H-.038,j===def.n-1?'#fff9e9':'#faf6ed','stone')
-   for(let i=1;i<bays;i+=2)b.front((i-bays*.5)*span,Y,.064,span*.67,H-.083,'#aa4736','bricks')
+   for(let i=1;i<bays;i+=2)b.front((i-bays*.5)*span,Y,.064,span*.67,H-.083,style==='red'?'#f7e3d4':'#aa4736','bricks')
   }
   if(admin&&lo===0&&w<9)b.front(0,Y,.04,w-.17,H*.74,white,'skyglass')
   for(let i=0;i<bays;i++){
@@ -635,7 +679,7 @@ function floorFace(b,def,a,d,lo,hi){
    const warm=rnd()<.113
    if(door)continue
    if(style==='red'&&j>0&&!shortEnd){
-    residenceBay(b,x,Y,span,H,i,j,warm)
+    residenceBay(b,x,Y,span,H,i,j,warm,j===def.n-1,i===bays-1)
     continue
    }
    exteriorBay(b,x,Y,width,windowH,style,j,i,warm)
@@ -659,6 +703,17 @@ function floorFace(b,def,a,d,lo,hi){
    b.box(X,h*.50,.095,brick?.247:gable?.457:.36,h,.269,brick?'#faf2e6':dorm?'#dbdcdd':gable?'#fff1d4':'#efe5d9','stone')
   }
   if(entry)foyer(b,0,span*entryBays-.22,H,def)
+ }
+ if(style==='red'&&!shortEnd&&hi>1){
+  // Close the underside of the first projecting storey across the run.
+  const y=(lo?0:H)-.062,x=span*bays/2
+  b.quad([-x,y,0],[x,y,0],[x,y,1.2],[-x,y,1.2],'#beb4a4','stone')
+  b.front(0,y+.034,1.2,2*x,.068,'#dedbd0','stone')
+ }
+ if(style==='red'&&!shortEnd&&hi===def.n){
+  b.box(0,h-.033,.714,w+.35,.176,1.55,'#f6f1e6','stone')
+  b.plane(0,h+.061,.714,w+.37,1.56,white,'snow')
+  b.box(0,h-.144,1.37,w+.33,.078,.156,'#adbbb4','metal')
  }
  if(hi===def.n){
   b.box(0,h-.358,.103,w,.314,.601,ivory,'stone')
