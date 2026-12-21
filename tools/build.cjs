@@ -8,6 +8,8 @@ const assets={}
 for(const file of fs.readdirSync('tex').sort()){
  if(!/\.(jpg|png|webp)$/.test(file))continue
  const {name,ext}=path.parse(file)
+ // Superseded paving stays available to the historical generation tools.
+ if(name==='grains'||name==='piazza')continue
  if(assets[name])throw new Error('Texture name conflict '+name)
  const type=ext==='.jpg'?'jpeg':ext.slice(1)
  assets[name]='data:image/'+type+';base64,'+fs.readFileSync(path.join('tex',file)).toString('base64')

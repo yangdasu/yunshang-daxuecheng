@@ -171,6 +171,15 @@ export function bridge(b){
  b.zone('01 风雨桥｜桥身、墩台和栏板')
  b.box(0,-.611,0,21.4,1.282,59.92,'#b9b5b4','concrete')
  b.plane(0,.035,0,21.31,60,white,'snowplaza')
+ // Stone borders distinguish the centre walk from both timber galleries.
+ for(const s of sides){
+  b.plane(s*4.71,.053,0,.313,59.98,'#bcab94','stone')
+  b.plane(s*4.45,.054,0,.07,59.98,'#766657','stone')
+  for(let i=-12;i<=12;i++){
+   b.plane(s*4.71,.061,i*2.4,.228,.228,'#766657','stone',pi/4)
+   b.plane(s*4.71,.067,i*2.4,.119,.119,'#e5c79d','stone',pi/4)
+  }
+ }
  for(let x of [-8.2,8.2]){
   for(let z of [-17.5,17.5]){
    b.box(x,-4.43,z,2.75,7.4,2.36,'#a49e94','stone')

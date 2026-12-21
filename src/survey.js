@@ -1,3 +1,4 @@
+import links from '../spatial/approaches.json'
 import land from '../spatial/land.json'
 import hills from '../spatial/hills.json'
 import data from '../spatial/campus.json'
@@ -13,6 +14,24 @@ export const ridges={
  count:hills.v,joined:hills.joined
 }
 export const campusData=data, dossier=data.sites, access={...raster,grid:unpack(raster.bin)}
+const doorCells=new Map()
+for(const {e,t,half,slope} of links){
+ // Reprice grass cells with centres inside the path. Never open blocked cells.
+ const {width,step,grid}=access
+ const i=Math.round((e.x-access.x)/step),j=Math.round((e.z-access.z)/step)
+ const r=Math.ceil((t*1.15+half)/step)+1
+ for(let a=i-r;a<=i+r;a++)for(let c=j-r;c<=j+r;c++){
+  const k=a+c*width
+  if(!grid[k]&&Math.abs(i-a)<=2&&Math.abs(j-c)<=2){
+   if(!doorCells.has(k))doorCells.set(k,[])
+   doorCells.get(k).push(e)
+  }
+  if(grid[k]!==6)continue
+  const x=access.x+a*step-e.x,z=access.z+c*step-e.z
+  const d=x*e.dx+z*e.dz
+  if(d>=.19&&d<=t&&Math.abs(z*e.dx-x*e.dz-slope*Math.max(0,d-1.6))<=half)grid[k]=1
+ }
+}
 const deg=Math.PI/180
 export function localFrame(set,twist=0) {
  const [x,z,theta,y=0]=set,a=(theta+twist)*deg,c=Math.cos(a),s=Math.sin(a)
@@ -72,17 +91,17 @@ function portalHeight(x,z){
  }
  return -8
 }
-export function surface(x,z){
- const pack=bins[cell(x,z)];if(!pack)return portalHeight(x,z)
+export function surface(x,z,material=false){
+ const pack=bins[cell(x,z)];if(!pack)return material?null:portalHeight(x,z)
  for(let j=0;j<pack.length;j++){
   const i=pack[j],a=F[i],b=F[i+1],c=F[i+2]
   const ux=P[b]-P[a],uz=P[b+2*V]-P[a+2*V],vx=P[c]-P[a],vz=P[c+2*V]-P[a+2*V],dx=x*100-P[a],dz=z*100-P[a+2*V]
   const det=ux*vz-uz*vx,t=(dx*vz-dz*vx)/det
   if(t<-.000015||t>1.000015)continue
   const r=(ux*dz-uz*dx)/det
-  if(r>=-.000015&&r+t<=1.000015)return (P[a+V]+(P[b+V]-P[a+V])*t+(P[c+V]-P[a+V])*r)*.01
+  if(r>=-.000015&&r+t<=1.000015)return material?plane.mats[plane.ix[i/3]]:(P[a+V]+(P[b+V]-P[a+V])*t+(P[c+V]-P[a+V])*r)*.01
  }
- return portalHeight(x,z)
+ return material?null:portalHeight(x,z)
 }
 export function tileAt(x,z){
  let i=Math.round((x-raster.x)/raster.step),j=Math.round((z-raster.z)/raster.step)
@@ -95,6 +114,13 @@ export function tileAt(x,z){
   if(val&&surface(x,z)<-27.56)return 0
  }
  if(val)return val
+ // A 1.35 m cell may straddle the facade at a door mat. Resolve just
+ // the exterior strip against the actual wall plane and paving footprint.
+ const doors=doorCells.get(i+j*access.width)
+ if(doors)for(const e of doors){
+  const u=x-e.x,v=z-e.z,d=u*e.dx+v*e.dz
+  if(d>=.58&&d<=1.46&&Math.abs(v*e.dx-u*e.dz)<=1.08&&surface(x,z,true)==='meadow')return 1
+ }
  if(onBend(x,z))return 1
  // A 1.35 m navigation cell can straddle the lake and the deck or a
  // doorway and its exterior landing. Use the actual surfaces in these cells.

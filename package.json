@@ -1,12 +1,12 @@
 {
   "name": "yunshang-guimin",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": true,
   "description": "云上贵民 · 贵州民族大学四季漫游",
   "scripts": {
     "build": "node tools/build.cjs",
     "build:debug": "node tools/build.cjs --debug",
-    "test": "node tests/grades.cjs && npm run build:debug && node tests/integration.cjs && node tests/gates.cjs && node tests/mouse.cjs && node tests/seasons.cjs && node tests/routes.cjs && node tests/touch.cjs && node tests/layout.cjs && npm run build && node tests/release.cjs",
+    "test": "node tests/grades.cjs && node tests/detail.cjs && npm run build:debug && node tests/integration.cjs && node tests/gates.cjs && node tests/mouse.cjs && node tests/seasons.cjs && node tests/routes.cjs && node tests/touch.cjs && node tests/layout.cjs && npm run build && node tests/release.cjs",
     "pages": "npm run build && node -e \"require('node:fs').copyFileSync('build/云上贵民.html','index.html')\""
   },
   "dependencies": {

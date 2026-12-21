@@ -101,11 +101,11 @@ export class LightRig{
    if(!m.isMesh)return
    const key=m.material.name;m.material=this.make(key)
    if(foliage.includes(key))m.receiveShadow=false
-   if(['tilesEdge','tilesSnow'].includes(key))this.fineRibs.push(m)
+   if(['tilesEdge','tilesSnow','edging'].includes(key))this.fineRibs.push(m)
    if(['ao','glow'].includes(key))m.renderOrder=1
   })
   this.scene.add(city.scene);this.change(this.mode)
-  for (const id of ['newleaf','fir','bud','bloom','maple','ginkgo','brickpath','frostpavement','track','lawn','plaza','tiled','terraTile','grains','snowRoad','piazza','pitch'])this.tex(id)
+  for (const id of ['newleaf','fir','bud','bloom','maple','ginkgo','brickpath','frostpavement','track','lawn','plaza','tiled','terraTile','aggregate','snowRoad','flagstone','pitch'])this.tex(id)
  }
  change(mode){
   this.mode=mode;const p=palette[mode],u=this.skydome.material.uniforms;u.night.value=mode===2?1:0
@@ -130,7 +130,7 @@ export class LightRig{
   this.currentSeason=index
   const snow=index===3
   const fresh={blossom:['bloom','newleaf','maple','leaf'][index],leaf:index===2?'ginkgo':'newleaf',needles:'fir',winter:['bloom','bud','maple'][index],roof:'tiled',terra:'terraTile',
-   promenade:'promenade',snowplaza:'plaza',walk:'piazza',brickwalk:'brickpath',meadow:'lawn',redtrack:'track',asphalt:'grains',turf:'pitch'}
+   promenade:'promenade',snowplaza:'plaza',walk:'flagstone',brickwalk:'brickpath',meadow:'lawn',redtrack:'track',asphalt:'aggregate',turf:'pitch'}
   for(const [key,value] of Object.entries(fresh)){
    const mat=this.lib.get(key)
    if(!mat)continue

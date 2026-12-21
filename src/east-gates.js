@@ -29,10 +29,14 @@ function booth(b,f,x,z,w,d,redStone=false){
   for(let j=0,n=Math.round(width/1.13);j<n;j++)b.box((j/n-.5)*width,h*.536,face/2+.06,.064,h*.446,.064,'#36404a','metal')
   b.box(0,h*.672,face/2+.069,width,.057,.073,iron,'metal')
   b.box(0,h*.293,face/2+.079,width+.22,.146,.232,granite,'stone')
+  b.box(0,h*.772,face/2+.158,width+.205,.096,.32,'#627172','metal')
+  for(const side of sides)b.box(side*width*.498,h*.536,face/2+.104,.086,h*.455,.144,iron,'metal')
   if(u){
    const sign=k===2?1:-1
    b.box(sign*width*.24,1.285,face/2+.144,1.23,2.29,.092,iron,'metal')
    b.front(sign*width*.24,1.31,face/2+.199,1.08,2.105,glass,'skyglass')
+   b.box(sign*width*.24,.282,face/2+.212,1.053,.218,.047,metal,'metal')
+   b.box(sign*width*.24,2.239,face/2+.211,.393,.077,.063,iron,'metal')
    b.box(sign*(width*.24-.4),1.23,face/2+.248,.059,.551,.073,metal,'metal')
   }
   b.box(0,h-.04,face/2+.26,span+.69,.168,.317,white,'stone')

@@ -6,7 +6,7 @@ const landStyles={
  island:['meadow','#d1e89e',13],promenade:['promenade','#fffdfc',9.6],
  yard:['concrete','#cececc',13],distant:['asphalt','#e0e2e0',12],pondExt:['lake','#b6e0ea',11],
  arena:['redtrack','#d09280',11],pitchExt:['turf','#598958',16],
- gate:['walk','#faf8f7',6.55],meadow:['meadow','#dae3ce',23],water:['lake','#d5f7fa',9],base:['concrete','#b9b2a9',6],asphalt:['asphalt','#eeeae7',9.5],edge:['stone','#e1ddce',2],
+ gate:['walk','#faf8f7',6.55],meadow:['meadow','#dae3ce',23],water:['lake','#d5f7fa',9],base:['concrete','#b9b2a9',6],asphalt:['asphalt','#eeeae7',9.5],edge:['stone','#bdb8ad',2],
  walk:['walk','#fffdfa',5.2],sport:['turf','#649566',14],court:['redtrack','#df967b',6],lawn:['meadow','#ebf5ce',12],gravel:['meadow','#f6e0bd',9],parking:['asphalt','#fffcf7',7],clay:['brickwalk','#f6dfc3',4.5],plaza:['snowplaza','#fffcf6',6.7],slab:['walk','#f7f4ea',7.5],hard:['concrete','#dad1bc',4.5]
 }
 const up=[0,1,0], C=new T.Color()
@@ -71,7 +71,16 @@ function strip(b,one,two,width,color,id='plain',yOffset=.027){
  if(l<.01)return
  const sx=dz/l*width/2,sz=-dx/l*width/2
  function point(q,k){let x=q[0]+sx*k,z=q[1]+sz*k;return [x,surface(x,z)+yOffset,z]}
- b.quad(point(one,-1),point(two,-1),point(two,1),point(one,1),color,id,null,false,up)
+ // Split paint at changes of grade, keeping planar stretches as one quad.
+ const middle=[one[0]+dx*.5,one[1]+dz*.5]
+ const sag=k=>Math.abs(point(middle,k)[1]-.5*(point(one,k)[1]+point(two,k)[1]))
+ const n=Math.max(sag(-1),sag(1))>.009?Math.ceil(l/1.55):1
+ let a=point(one,-1),c=point(one,1)
+ for(let i=1;i<=n;i++){
+  const p=[one[0]+dx*i/n,one[1]+dz*i/n],d=point(p,-1),e=point(p,1)
+  b.quad(a,d,e,c,color,id,null,false,up)
+  a=d;c=e
+ }
 }
 function course(p){
  let L=[0],i=0
@@ -115,6 +124,11 @@ function viaduct(b,d){
     }
    }
   }
+  // Expansion joints and inset reflective marker plates on the parapets.
+  if(Math.round(t/step)%8===0&&k-t>.22){
+   line(t,t+.14,0,23.76,.031,'#4b5053','metal')
+   for(const s of [-1,1])line(t,t+.22,s*11.87,.232,.901,'#eab461')
+  }
   if(Math.round(t/step)%3===0){
    b.frameAt(a[0],a[1],a[2],-Math.atan2(e[2]-a[2],e[0]-a[0]))
    b.rect(0,0,18.4,24,'高架',.87,-1.48)
@@ -141,6 +155,9 @@ function buriedRoad(b){
    wall(.4*j,-.04,5.96,'#766958')
    wall(13.73*j,-.09,.198,'#888071')
    wall(j*14.736,.82,1.47,'#b79760')
+   wall(j*14.70,1.52,1.603,'#b8c9c6')
+   for(const h of [.36,2.93])b.bar(at(a,j*14.64,h),at(q,j*14.64,h),.093,'#58585b','metal')
+   if(a%12===0)b.bar(at(a,j*14.62,.21),at(a,j*14.62,5.84),.104,'#958875','metal')
    const x=14.26*j
    horizontal(x-.55,x+.55,.194,'concrete','#918675')
    for(let t of [.76,4.83,9.17,13.41]){
@@ -163,6 +180,13 @@ function tunnel(b,top){
  b.box(0,top?8.05:7.61,0,33.1,.21,3.7,'#e7dfca','stone')
 
  b.box(0,5.61,1.87,29,.21,.16,'#fbecd3','light')
+ for(let s of [-1,1]){
+  for(let i=0;i<6;i++)b.box(s*(1.58+i*2.33),5.95,1.876,.035,.414,.054,'#716e67','metal')
+  for(let j=0;j<4;j++){
+   b.box(s*15.38,.64+j*.97,1.386,1.37,.241,.059,'#393d3f','metal',0,0,s*.36)
+   b.box(s*15.38,.94+j*.97,1.388,1.37,.218,.06,'#f2c45e','metal',0,0,s*.36)
+  }
+ }
  for(let j=-16;j<=16;j+=2)b.box(j,top?8.58:8.11,1.17,.082,1.31,.082,ink)
  for(let h of top?[8.46,8.78,9.05]:[8.01,8.33,8.63])b.box(0,h,1.17,32,.061,.07,ink)
  b.frameAt(0,0,0)
@@ -311,6 +335,7 @@ export function pond(b){
  b.box(0,-.072,0,5.36,.36,58.28,'#704631','wood')
  for(let i=0;i<163;i++){
   let z=-28.9+i*.3566;b.plane(0,.146,z,5.27,.341,i%2?'#bf916d':'#ad8163','wood')
+  for(let s of [-1,1])b.plane(2.12*s,.152,z,.049,.049,'#624e3a','metal',pi/4)
  }
  for(let s of [-1,1]){
   let x=2.52*s
@@ -364,6 +389,10 @@ function bentBridge(b){
   const count=Math.ceil((c-a)/.24),step=(c-a)/count
   for(let i=0;i<count;i++){
    const at=a+(i+.5)*step
+   for(const s of [-1,1]){
+    const offset=s*(r-.274)
+    b.plane(alongX?at:offset,.007,alongX?offset:at,.045,.045,'#564232','metal',pi/4)
+   }
    b.box(alongX?at:0,-.031,alongX?0:at,alongX?step-.005:bendWidth,.062,alongX?bendWidth:step-.005,i%2?'#b28767':'#bf9270','wood')
   }
   b.box(alongX?(a+c)/2:0,-.15,alongX?0:(a+c)/2,alongX?c-a:bendWidth,.18,alongX?bendWidth:c-a,dark,'wood')

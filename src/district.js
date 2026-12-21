@@ -35,11 +35,16 @@ export function district(b){
    const shade=walls[(code*7)%walls.length],pitch=campus==='02'||campus==='08'||campus==='07'
    for(let ring of rings)for(let i=0;i<ring.length;i++){
     const [x,z]=ring[i],[X,Z]=ring[(i+1)%ring.length]
-    const count=Math.max(1,Math.round(Math.hypot(X-x,Z-z)/3.93))
+    const length=Math.hypot(X-x,Z-z)
+    if(length<.02)continue
+    const count=Math.max(1,Math.round(length/3.93))
     if(!Number.isFinite(count))continue
     b.quad([X,base,Z],[x,base,z],[x,h,z],[X,h,Z],shade,'farFace',[0,0,count/8,0,count/8,n/4,0,n/4],false,null,.21)
     b.quad([X,foot,Z],[x,foot,z],[x,base,z],[X,base,Z],'#958675','concrete')
     b.quad([X,h,Z],[x,h,z],[x,h+.54,z],[X,h+.54,Z],'#e9e0cb','concrete')
+    const u=(Z-z)*.19/length,v=(x-X)*.19/length
+    b.quad([X+u,h+.55,Z+v],[x+u,h+.55,z+v],[x-u,h+.55,z-v],[X-u,h+.55,Z-v],'#e1dbce','stone',null,true)
+    b.quad([X+u,h+.35,Z+v],[x+u,h+.35,z+v],[x+u,h+.55,z+v],[X+u,h+.55,Z+v],'#b9af9c','stone',null,true)
    }
    roofPlate(b,rings,h+.535,pitch?'#dbaa97':'#e2e3dc',pitch?'terra':'roof')
   }

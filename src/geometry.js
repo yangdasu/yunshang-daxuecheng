@@ -12,7 +12,7 @@ export class City{
  constructor(){
   seed=9421
   this.scene=new T.Group();this.scene.name='贵州民族大学';
-  this.surfaces=[];this.bounds=[];this.landmarks=[];this.roads=[];this.plants=[];this.lamps=[];this.stairs=[];this.skyline=[];
+  this.surfaces=[];this.bounds=[];this.entries=[];this.landmarks=[];this.roads=[];this.plants=[];this.lamps=[];this.stairs=[];this.skyline=[];
   this.mat=new Map();this.active=null;this.data=new Map();this.geo=new Map();this.frame=new T.Matrix4();this.custom=false
   this.root=new T.Matrix4();this.zone('场地')
  }
@@ -37,7 +37,7 @@ export class City{
    }
    g.setIndex(b.idx);g.computeBoundingSphere();
    let m=new T.Mesh(g,this.material(key));m.name=this.active.name+' · '+key
-   m.castShadow=!['ao','glow','lake','meadow','asphalt','snowplaza','turf','redtrack','walk','brickwalk'].includes(key)
+   m.castShadow=!['ao','glow','edging','lake','meadow','asphalt','snowplaza','turf','redtrack','walk','brickwalk'].includes(key)
    m.receiveShadow=!['ao','glow'].includes(key)
    this.active.add(m);counter+=b.idx.length/3
   }

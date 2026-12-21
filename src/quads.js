@@ -1,6 +1,7 @@
 // Teaching wings in Baichuan. Window bays face the streets. Larger
 // panes turn the two outside corners and frame a recessed public entry.
 // The facing of each court is part of the same set of metric plan data.
+import {bayUV} from './facade.js'
 import {localFrame,teachingPorches} from './survey.js'
 import {pi,sn,cs} from './geometry.js'
 const sides=[-1,1],buff='#dfb886',tile='#eed09e',mask='#f4f4f2',ash='#787977',snow='#ffffff',chalk='#fff9ed',edge='#6f624b',smoke='#555c60'
@@ -187,7 +188,11 @@ export function baichuanWall(b,def,a,d,lo,hi,w,H,doors){
    const top=j===def.n-1,h=H*(top?.749:.592)
    b.front(x,y,.047,width+.241,h+.221,'#fff8e1','stone')
    const tint=(j*11+i*4+def.id.charCodeAt(2))%23===1?'warmglass':'glass'
-   b.front(x,y,.067,width,h,'#f1f5ff',tint,0,[0,0,.625,0,.625,.5,0,.5],.089)
+   b.front(x,y,.067,width,h,'#f1f5ff',tint==='glass'?'bayglass':tint,0,tint==='glass'?bayUV(1,i+3*j):[0,0,.625,0,.625,.5,0,.5],.089)
+   if(!east||!wide){
+    b.plane(x,y-h*.5,.184,width+.205,.261,'#e8dbc7','stone')
+    b.front(x,y-h*.5-.052,.314,width+.206,.104,'#d5bc99','stone')
+   }
    b.front(x,y,.091,.111,h,'#ebe9e6','metal')
    b.front(x,y+.242*h,.097,width,.058,'#c1b29c','metal')
    b.front(x,y-.53*h,.101,width+.134,.128,'#b09c7f')
@@ -333,6 +338,12 @@ function porchDetails(b,treads,L,z,y){
  }
  b.plane(0,top+.003,1.49,9.48,1.22,'#57504b','concrete')
  for(let i=-4;i<=4;i++)b.plane(0,top+.005,1.49+i*.13,9.41,.031,'#847965','metal')
+ // Downlights set into the underside of each entry canopy.
+ for(const s of sides)for(const j of [-1,0,1]){
+  const x=j*L*.27,t=z*.48+s*(z*.5-.98)
+  b.box(x,y-.201,t,.638,.064,.293,smoke,'metal')
+  b.box(x,y-.237,t,.544,.021,.218,'#ffebc8','light')
+ }
  // Recessed soffit and the stone fascia.
  b.box(0,y-.167,z*.48,L-.39,.043,z-.48,trim,'limestone')
  for(let s of sides){

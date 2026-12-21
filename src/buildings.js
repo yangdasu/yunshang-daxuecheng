@@ -1,3 +1,4 @@
+import {exteriorBay,foyer,runoff,roofTrim,bayUV} from './facade.js'
 import {baichuanWall,eastCourt} from './quads.js'
 import {civic} from './auditorium.js'
 import {teachingWall,mainTeaching,gablePanel} from './teaching.js'
@@ -20,7 +21,9 @@ function windows(b,x,y,z,len,count,levels,step=3.5,width=.72,h=2.15,color='#eeee
   let X=x-len/2+(i+.5)*m
   for(let j=0;j<levels;j++){
    let Y=y+j*step,tex=rnd()<.119?'warmglass':'glass'
-   b.front(X,Y,z+.027,m*width,h,color,tex,0,[0,0,.5,0,.5,.5,0,.5],false)
+   const warm=tex==='warmglass'
+   b.front(X,Y,z+.027,m*width,h,color,warm?tex:'bayglass',0,warm?[0,0,.5,0,.5,.5,0,.5]:bayUV(1,i+3*j),.09)
+   b.plane(X,Y-h/2,z+.115,m*width+.11,.19,'#c8caca','stone')
    b.front(X,Y-h/2-.094,z+.04,m*width+.11,.178,'#817671')
    if(detail){b.box(X,Y-h/2-.02,z+.085,m*width+.3,.108,.203,'#ccc8c1','stone');b.box(X,Y,z+.067,.073,h,.109,'#656265','metal')}
   }
@@ -41,6 +44,18 @@ function doors(b,x,y,z,num,unit){
   b.box(xx,y+1.295,z+.04,.079,2.6,.124,slate,'metal')
  }
  b.box(x,y+2.63,z+.036,w,.119,.129,iron,'metal')
+ // Threshold, kick plates, glass safety bands and closer arms.
+ b.box(x,y+.031,z+.101,w+.13,.057,.207,'#838789','metal')
+ for(let i=0;i<num;i++){
+  const X=x+(i-(num-1)*.5)*unit
+  for(const s of signs){
+   const a=X+s*unit*.25
+   b.front(a,y+.159,z+.066,unit*.45,.194,'#73828a','metal')
+   b.front(a,y+1.347,z+.061,unit*.424,.036,'#e0e4d8')
+   b.box(a+s*.096,y+2.464,z+.095,.313,.075,.081,'#667479','metal')
+  }
+ }
+
 }
 function sideSteps(b,e){
  const {f,half,v,landing,h,start,n,kind,back}=e
@@ -570,6 +585,7 @@ function floorFace(b,def,a,d,lo,hi){
  b.front(0,(h-below)*.5,0,w+.006,h+below,tint,wall,0,[0,lo,w/4,lo,w/4,hi,0,hi],lo?.03:.14)
  if(!lo)b.front(0,.15,.014,w,2.3,brick?'#735756':villa?'#b5b5b0':'#9f9488','stone')
  if(w<2.5)return
+ if(!lo&&w>15.6&&!school&&!temp)runoff(b,w,h,style)
  if(school&&!gable)return baichuanWall(b,def,a,d,lo,hi,w,H,doors)
  if(gable)return teachingWall(b,def,a,d,lo,hi,w,H,doors)
  const redWall=['G15','G16'].includes(def.id)&&w>10&&w<24.81&&Math.abs(dx)<Math.abs(dz)*.79
@@ -584,6 +600,8 @@ function floorFace(b,def,a,d,lo,hi){
  const bays=Math.max(1,Math.round((w-1.15)/(gym?5.85:dorm?3.68:gable?4.36:4.05)))
  const span=(w-(w>4?1.55:.61))/bays
  const shortEnd=dorm&&w<24
+ const entryBays=bays%2?1:2
+ const entry=!lo&&w>26&&!temp
  const stripe=brick?'#fff9ee':gable?'#b9573d':villa?'#e4e0dc':'#beb5aa'
  for(let j=lo;j<hi;j++){
   const g=j-lo
@@ -594,7 +612,13 @@ function floorFace(b,def,a,d,lo,hi){
    b.front(0,y+.1,.056,w,brick&&!shortEnd?.476:.26,brick?ivory:gable?'#ece0c1':smoke,'concrete')
   }
   if(temp&&j>2){
-   b.front(0,Y,.035,w,.82*H,'#8b8a7e','concrete');continue
+   b.front(0,Y,.035,w,.82*H,'#8b8a7e','concrete')
+   for(let i=0;i<bays;i++){
+    const x=(i+.5-bays*.5)*span
+    b.front(x,Y,.05,span-.33,.74*H,'#4c5151','concrete',0,null,.36)
+    b.box(x,Y-.38*H,.109,span,.136,.29,'#bbb7a8','concrete')
+   }
+   continue
   }
   if(brick&&!shortEnd){
    b.front(0,Y,.032,w-.58,H-.038,j===def.n-1?'#fff9e9':'#faf6ed','stone')
@@ -603,33 +627,32 @@ function floorFace(b,def,a,d,lo,hi){
   if(admin&&lo===0&&w<9)b.front(0,Y,.04,w-.17,H*.74,white,'skyglass')
   for(let i=0;i<bays;i++){
    const x=(i+.5-bays*.5)*span
-   const door=j===0&&(i===Math.floor(bays/2)||i===Math.floor(bays/2)-1)&&w>26
+   const door=entry&&j===0&&Math.abs(x)<span*.85
    if(shortEnd&&(brick?i!==0&&i!==bays-1:i>0&&i<bays-1&&i!==Math.floor(bays/2)))continue
-   let W=door?span:span*(gym?.88:shortEnd?.34:brick?.55:dorm?.7:gable?.835:.78),height=door?H*.91:windowH
-   let y=door?height/2:Y
-   const glass=rnd()<.113?'warmglass':(school||dorm?'glass':'skyglass')
-   if(gable&&!door)b.front(x,y-height*.5-.34,.066,W,.66,'#ac4934','bricks')
-   b.front(x,y,.081,W,height,door?'#d3e2eb':gable?'#efe6dc':white,glass,0,[0,0,.75,0,.75,.5,0,.5],.11)
-   b.front(x,y-height*.5-.046,.092,W+.108,.109,'#6b6664')
+   const width=span*(gym?.88:shortEnd?.34:brick?.55:dorm?.7:.78)
+   const warm=rnd()<.113
+   if(door)continue
+   exteriorBay(b,x,Y,width,windowH,style,j,i,warm)
+   const W=width,y=Y,height=windowH
    if(dorm&&j>0&&w>23){
     b.front(x,y-height*.27,.101,W+.194,.39,ivory,'concrete')
     b.front(x,y-height*.148,.112,W+.22,.061,'#676566')
     if(villa)b.front(x,y,.126,.061,height,'#e9e7dd','metal')
    }
    if(school||lab&&j%2===1)b.front(x+.04,y,.115,.073,height,'#e7ddc8','metal')
-   if(gable||door)b.front(x,y+height*.235,.116,W,.068,'#4d5552','metal')
+
   }
  }
  if(w>12){
   for(let i=0;i<=bays;i+=brick?2:villa?3:gable?3:4){
    let X=(i-bays*.5)*span
+   if(entry&&Math.abs(X)<.01){
+    if(h>H)b.box(0,(h+H)*.5,.095,.278,h-H,.269,ivory,'stone')
+    continue
+   }
    b.box(X,h*.50,.095,brick?.247:gable?.457:.36,h,.269,brick?'#faf2e6':dorm?'#dbdcdd':gable?'#fff1d4':'#efe5d9','stone')
   }
-  if(w>26&&!temp&&!lo){
-   b.box(0,H*.956,.96,Math.min(9.5,span*2.57),.258,2.18,'#cfcac3','concrete')
-   b.box(0,H*.99+.082,.96,Math.min(9.56,span*2.58),.086,2.22,white,'snow')
-   for(let s of signs)b.box(s*span*.94,H*.5,.12,.206,H,.27,'#a7a299','stone')
-  }
+  if(entry)foyer(b,0,span*entryBays-.22,H,def)
  }
  if(hi===def.n){
   b.box(0,h-.358,.103,w,.314,.601,ivory,'stone')
@@ -706,6 +729,7 @@ function cap(b,block,def,i){
    b.box(0,h+.37,s*depth*.5,width,.73,.23,'#d8d6ce','stone')
    b.box(s*width*.5,h+.37,0,.23,.73,depth,'#d8d6ce','stone')
   }
+  roofTrim(b,width,depth,h,style,floors<def.n)
   if(floors<def.n)return
   if(['G15','G16','G11','G12'].includes(def.id)){
    b.box(0,h+.854,0,width+2.91,.22,depth+2.91,'#515959','metal')
@@ -759,6 +783,12 @@ function cap(b,block,def,i){
   b.frameAt(x,def.y,z,-f.a+pi*.5)
  }
  const xr=Math.max(.35,(w-d*(gable?.43:.816))*.5)
+ if(!def.court){
+  for(const side of signs){
+   b.box(0,h-.011,side*(d*.5+.034),w+.12,.118,.11,'#677070','metal')
+   b.box(side*(w*.5+.034),h-.011,0,.11,.118,d,'#677070','metal')
+  }
+ }
  if(def.court){
   // Slim layered metal drip edges over the white fascia on each wing.
   for(const s of signs){

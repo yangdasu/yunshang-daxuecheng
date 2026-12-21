@@ -64,6 +64,12 @@ export function entrance(b,def){
     for(let k=-2;k<=2;k++)b.box(u*s+k*.935,1.86,5.008*r,.067,2.853,.119,dark,'metal')
     b.box(u*s,2.4,5.01*r,4.28,.088,.129,steel,'metal')
     b.box(u*s,3.28,4.97*r,4.411,.15,.289,grey,'stone')
+    b.box(u*s,.487,5.058*r,4.28,.112,.388,grey,'stone')
+    b.box(u*s,1.54,5.058*r,4.12,.06,.027,'#ebdcc0','metal')
+    for(const a of sides){
+     b.box(u*s+.143*a,1.5,5.121*r,.044,.652,.064,'#d5b882','metal')
+     b.box(u*s+.491*a,2.965,5.073*r,.27,.071,.074,steel,'metal')
+    }
    }
   }
   b.box(s*14.21,2.07,0,.1,3.09,6.11,'#7b9396','skyglass')

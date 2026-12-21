@@ -49,12 +49,12 @@ export function streets(b){
   pole(b,G,x,v-6.89,1.13,true)
   if(j%2||j===0)pole(b,G,x+12.46,v+9.06,.984,true)
  }
- // Storm inlets, inset manhole lids and concrete borders on the
- // public approaches. Avoid generic overlays at intersections.
+ b.zone('10 双校区｜车道边带、雨水口和井盖')
+ // Keep storm inlets and lane borders off paved bridge ramps and junctions.
  for(const d of data.lines){
-  if(d.t||d.w<6.9||!['road','street'].includes(d.k))continue
+  if(d.t||!['road','street','service'].includes(d.k)||['G014','G016','G179','G181'].includes(d.id))continue
   const primary=['G001','G017','G019','G020','B058','B059','B060','B061','B063','W111','W112'].includes(d.id)
-  if(!primary)continue
+  const service=d.k==='service'
   let distance=0,drain=24,manhole=31
   for(let j=1;j<d.p.length;j++){
    const [ax,az]=d.p[j-1],[cx,cz]=d.p[j],dx=cx-ax,dz=cz-az,l=Math.hypot(dx,dz)
@@ -71,27 +71,36 @@ export function streets(b){
     }
     return true
    })
-   const a=Math.atan2(s,c)
-   for(;drain<=distance+l;drain+=32.47){
+   for(;drain<=distance+l;drain+=primary?32.47:service?51.5:41.1){
     const t=drain-distance
     if(d.n==='北门内环路'&&drain<55)continue
     for(const side of sides){
      const u=side*(d.w*.5-.253),p=xy(t,u)
      if(!clear(p,1.63))continue
-     const [x,z]=p,y=surface(x,z)
-     const f=localFrame([x,z,a*180/pi,y])
-     f.apply(b)
-     b.box(0,.008,0,.861,.027,.397,'#585d5d','metal')
-     for(let k=-5;k<=5;k++)b.plane(k*.068,.023,0,.038,.308,'#282e2c')
-     b.frameAt(0,0,0)
+     if(surface(...p,true)!=='asphalt')continue
+     // Every corner follows the actual grade, including the slots.
+     const point=(m,q,h)=>{
+      const [x,z]=xy(t+m,u+q)
+      return [x,surface(x,z)+h,z]
+     }
+     const panel=(x,len,r,h,col)=>b.quad(point(x-len,r,h),point(x+len,r,h),
+      point(x+len,-r,h),point(x-len,-r,h),col,'metal')
+     panel(0,.443,.192,.027,'#545859')
+     for(let k=-5;k<=5;k++)panel(k*.072,.019,.147,.032,'#232a2a')
     }
    }
    for(;manhole<=distance+l;manhole+=93.343){
     const p=xy(manhole-distance,(j%2?-1:1)*d.w*.207)
     if(!clear(p,1))continue
-    let [x,z]=p,y=surface(x,z)
-    b.pole(x,y+.006,z,.376,.028,'#8a8580','metal',.376,16)
-    b.pole(x,y+.022,z,.334,.011,'#525654','metal',.334,16)
+    if(surface(...p,true)!=='asphalt')continue
+    const point=(r,k,h)=>{
+     const x=p[0]+r*cs((k+.5)*pi/8),z=p[1]+r*sn((k+.5)*pi/8)
+     return [x,surface(x,z)+h,z]
+    }
+    for(let k=0;k<16;k++){
+     b.quad(point(.382,k,.021),point(.329,k,.022),point(.329,k+1,.022),point(.382,k+1,.021),'#88837b','metal')
+     if(k<7)b.quad(point(.329,k,.022),point(.329,15-k,.022),point(.329,14-k,.022),point(.329,k+1,.022),'#575c5d','metal')
+    }
    }
    for(let r of sides){
     const steps=Math.max(1,Math.ceil(l/4.8))
@@ -99,7 +108,8 @@ export function streets(b){
      const t=k*l/steps,U=r*(d.w*.5-.132)
      if(d.n==='北门内环路'&&distance+t<52)continue
      if(!clear(xy(t+.5*l/steps,U),2.13))continue
-     ribbon(b,xy(t,U),xy(t+l/steps,U),.221,'#94928b',.014)
+     if(surface(...xy(t+.5*l/steps,U),true)!=='asphalt')continue
+     ribbon(b,xy(t,U),xy(t+l/steps,U),service?.148:.221,service?'#858781':'#94928b',.014)
     }
    }
    distance+=l

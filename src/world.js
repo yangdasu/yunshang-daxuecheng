@@ -1,3 +1,5 @@
+import {approaches} from './approaches.js'
+import {kerbs} from './kerbs.js'
 import {waterfront} from './waterfront.js'
 import {eastGates} from './east-gates.js'
 import {streets} from './streets.js'
@@ -12,8 +14,8 @@ import {campusData} from './survey.js'
 export function campus(){
  const b=new City()
  b.records=campusData
- terrain(b);roads(b);streets(b);eastGates(b);pond(b);waterfront(b);stadium(b)
+ terrain(b);kerbs(b);roads(b);streets(b);eastGates(b);pond(b);waterfront(b);stadium(b)
  bridge(b);siya(b);dongqing(b);history(b);blocks(b)
- gardens(b);district(b)
+ gardens(b);district(b);approaches(b)
  return b.end()
 }

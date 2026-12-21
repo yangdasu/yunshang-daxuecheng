@@ -13,6 +13,9 @@ function band(b,x,y,z,w,h,n,rows=1,tex='atriumglass',shade=pearl){
  b.front(x,y,z,w+.11,h+.119,'#38444c')
  b.front(x,y,z+.016,w,h,shade,tex,0,[0,0,n/8,0,n/8,rows*.5,0,rows*.5],.22)
  for(let i=0;i<=n;i++)b.front(x+(i/n-.5)*w,y,z+.038,.077,h,'#44575e')
+ for(const s of S)b.box(x+s*w*.5,y,z+.052,.097,h+.102,.163,metal,'metal')
+ b.plane(x,y-h/2,z+.153,w+.15,.289,stone,'stone')
+ b.front(x,y-h/2-.048,z+.297,w+.15,.096,'#89918f','metal')
  for(let j=0;j<=rows;j++)b.front(x,y+(j/rows-.5)*h,z+.046,w,.117,'#94a0a4','metal')
 }
 function drum(b){

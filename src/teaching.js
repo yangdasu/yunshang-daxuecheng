@@ -27,6 +27,10 @@ function bay(b,x,base,z,w,H,j,i,deep=false,end=false){
   b.front(x,y-tall*.5-.836,z+.049,w+.12,.073,'#d59273')
  }
  sash(b,x,y,z+.054,w,tall,17*j+i,deep&&!end)
+ if(!deep||end){
+  b.plane(x,y-tall/2,z+.147,w+.198,.237,'#e4d7c4','stone')
+  b.front(x,y-tall/2-.063,z+.265,w+.198,.126,'#c6b8a2','stone')
+ }
  if(!j&&deep){
   b.box(x,.61,z+.122,w+.132,.176,.284,'#d6d3bd','stone')
   b.box(x,.726,z+.122,w+.193,.073,.303,white,'snow')
