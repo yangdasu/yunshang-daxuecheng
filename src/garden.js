@@ -1,3 +1,4 @@
+import verges from '../spatial/verges.json'
 import {campusData as data,guishan as G,baichuan as B,localFrame,bridgeSite,siyaSite,dongSite,museumSite,woodSite,surface,tileAt,fields} from './survey.js'
 import {TAU,pi,sn,cs,rnd} from './geometry.js'
 import {ground} from './sites.js'
@@ -101,6 +102,10 @@ function canopy(b,x,z,h,type,Y,medium){
  b.quad([x-X-Z,y-.32,z-Z+X],[x+X-Z,y+.16,z+Z+X],[x+X+Z,y+.13,z+Z-X],[x-X+Z,y-.41,z-Z-X],clr,type,null,false,[0,1,0])
  if(medium){
   b.pole(x,Y+h*.275-.17,z,h*.018,h*.58+.44,bark,'wood',h*.011,5)
+  // Whitewashed lower trunks on the former Huaxi campus.
+  if(x>394&&x<1670&&z<176&&type!=='needles'){
+   b.pole(x,Y+.528,z,h*.019,1.11,'#e8e4d5','stucco',h*.0175,6)
+  }
   b.rect(x,z,h*.035,h*.035,'树干',Y+h*.6,Y-.31)
   b.ao(x,Y+.058,z,h*.63,h*.56,.9)
  }else{
@@ -341,6 +346,27 @@ export function gardens(b){
  }
  teachingGardens(b)
  eastGardens(b)
+ // Position taller trees in vegetated verges only, keeping the full
+ // walkable strip clear. Add them last to preserve the seeded forest.
+ const belts=new Map()
+ for(const [x,z,h] of verges){
+  const key=Math.floor(x/360)*100+Math.floor(z/360)
+  if(!belts.has(key))belts.set(key,[])
+  belts.get(key).push([x,z,h])
+ }
+ for(const [key,rows] of belts){
+  b.zone('15 路侧乔木 · '+key)
+  for(const [x,z,h]of rows){
+   const y=surface(x,z),type=Math.sin(x*13+z*7)>.84?'winter':'leaf'
+   canopy(b,x,z,h,type,y,true)
+   for(let k=0;k<3;k++){
+    const a=2*k+z*.56,dx=Math.cos(a),dz=Math.sin(a)
+    b.rod([x,y+h*.319,z],[x+dx*h*.18,y+h*.579,z+dz*h*.18],.071,bark,'wood',.025,5)
+    b.card(x+dx*h*.135,y+h*.409,z+dz*h*.135,h*.54,h*.46,a,type,.218)
+   }
+   b.plants.push([x,z,h,type])
+  }
+ }
 }
 // Four open courts behind the eastern teaching wings. The centre line of
 // each path comes from the road survey. Keep the entire width and all

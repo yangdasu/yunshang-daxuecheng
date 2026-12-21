@@ -100,13 +100,7 @@ export function roofTrim(b,w,d,h,kind,lower){
   b.box(s*w*.5,h+.758,0,.356,.072,d-.36,'#727d7e','metal')
  }
  if(lower||kind==='change'||Math.min(w,d)<9)return
- if(kind==='gym'){
-  for(let i=-2;i<=2;i++){
-   for(const s of [-1,1])b.box(i*w*.18+s*w*.033,h+.405,0,.084,.115,d*.83,steel,'metal')
-   const n=Math.ceil(d*.83/4.5)
-   for(let k=0;k<=n;k++)b.box(i*w*.18,h+.444,(k/n-.5)*d*.83,w*.066,.066,.107,zinc,'metal')
-  }
- }else if(Math.max(w,d)>38){
+ if(Math.max(w,d)>38){
   for(const s of [-1,1]){
    const x=s*w*.32,z=-d*.25+Math.min(6,d*.3)/2,width=Math.min(7,w*.26)*.65
    b.front(x,h+.91,z+.012,width,1.04,steel)
@@ -114,4 +108,32 @@ export function roofTrim(b,w,d,h,kind,lower){
    b.box(x,h+1.76,-d*.25,Math.min(7.4,w*.265),.123,Math.min(6.3,d*.316),zinc,'metal')
   }
  }
+}
+
+// Original Huaxi gallery. The walls stay at the surveyed envelope and
+// the balcony fronts stand in front of the recessed glazing, above grade.
+export function residenceBay(b,x,y,span,H,index,level,warm){
+ const hand=index%2?1:-1,w=span*.94,z=.68
+ const low=y-.51*H
+ const inner=x+hand*span*.154
+ const bay=w*.651
+ b.front(inner,y,.084,bay,H*.922,'#594f47','concrete',0,null,.44)
+ b.front(inner,y-.16,.105,bay-.17,H*.741,warm?'#dec6aa':'#9eafba',warm?'warmglass':'bayglass',0,bayUV(0,index+level*3),.27)
+ b.front(inner,low+.54,z,bay+.041,1.02,'#f2eee5','stone')
+ b.plane(inner,low+1.055,z-.064,bay+.063,.171,pearl,'stone')
+ b.plane(inner,low+.133,.363,bay+.067,.69,'#afa6a0','stone')
+ b.front(inner,low+.091,z+.034,bay+.086,.192,'#cec7bb','concrete')
+ b.front(inner,low+1.274,z-.036,bay,.064,steel,'metal')
+ b.front(inner,low+1.148,z-.043,.038,.245,steel,'metal')
+ // Narrow paired utility windows between adjoining balconies.
+ const pier=x-hand*span*.318
+ b.front(pier,y,z+.056,span*.355,H+.014,'#c96e54','bricks')
+ for(const side of [-1,1]){
+  const a=pier+side*span*.1775
+  b.quad([a,low,0],[a,low,z+.056],[a,low+H,z+.056],[a,low+H,0],'#ad765f','bricks',null,true)
+ }
+ b.front(pier,y+.137,z+.072,.556,1.521,'#ede2ce','stone')
+ b.front(pier,y+.143,z+.086,.409,1.386,'#bac9d4','glass',0,[0,0,.21,0,.21,.5,0,.5])
+ b.front(pier,y+.456,z+.098,.445,.05,pearl,'metal')
+ b.quad([inner-bay/2,low+H,.044],[inner+bay/2,low+H,.044],[inner+bay/2,low+H,z],[inner-bay/2,low+H,z],'#b6ad9c')
 }

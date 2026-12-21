@@ -1,4 +1,7 @@
+import {paintCrossings,nearCrossing} from './crossings.js'
 import * as T from 'three'
+import {unzlibSync} from 'three/examples/jsm/libs/fflate.module.js'
+import vergeShade from '../spatial/verge-shade.json'
 import {pi,cs,sn,rnd} from './geometry.js'
 import {shoreDecks,plane,ridges,localFrame,campusData as data,ground,surface,guishan as G,baichuan as B,bendSite,northArm,eastArm,bendWidth,bendHalf,woodSite,woodEdge,woodFoot,woodEnd,rampY,bridgeSite,west as W} from './survey.js'
 const white='#fff',stone='#c0bbb0',ink='#434849'
@@ -12,12 +15,19 @@ const landStyles={
 const up=[0,1,0], C=new T.Color()
 export function terrain(b){
  const {V,T:cnt,pts,faces,ix,shade,mats}=plane
+ const shadeTree=vergeShade.v===V?unzlibSync(Uint8Array.from(atob(vergeShade.data),c=>c.charCodeAt(0))):new Uint8Array(V)
+ // Shared rim flags preserve continuity through curves and junctions.
+ const rim=new Uint8Array(V),road=new Set(['asphalt','parking','distant'])
+ const path=new Set(['walk','hard','gate','slab','promenade','plaza','clay'])
+ const garden=new Set(['meadow','island','lawn','gravel'])
  const buckets=new Map()
  for(let i=0;i<cnt;i++){
   const a=faces[3*i],x=pts[a]/100,z=pts[2*V+a]/100
   const k=20*Math.floor((x+1000)/610)+Math.floor((z+1300)/540)
   if(!buckets.has(k))buckets.set(k,[])
   buckets.get(k).push(i)
+  const kind=mats[ix[i]],flag=kind==='edge'?1:garden.has(kind)?2:0
+  if(flag)for(let j=0;j<3;j++)rim[faces[3*i+j]]|=flag
  }
  let n=0
  for(const [key,list] of buckets){
@@ -29,6 +39,7 @@ export function terrain(b){
    const ax=pts[faces[i*3]]*.01,az=pts[faces[i*3]+V*2]*.01
    const grid=id==='promenade'?B:(id==='snowplaza'||id==='walk'||id==='brickwalk'||id==='stone')?
       (ax>980?B:ax<383||az>79?G:W):null
+   const street=road.has(mats[ix[i]]),paved=path.has(mats[ix[i]])
    const bt=b.batch(id),j=bt.pos.length/3
    C.set(co)
    const a=faces[i*3],f=faces[i*3+1],d=faces[i*3+2]
@@ -38,6 +49,14 @@ export function terrain(b){
    nx/=len;ny=ny*1.6/len;nz/=len
    for(let v of [a,f,d]){
     let x=pts[v]*.01,y=pts[v+V]*.01,z=pts[v+2*V]*.01,beta=shade[v]/255
+    beta*=1-shadeTree[v]/255
+    if(street||paved){
+     const edge=street?rim[v]&1:rim[v]&2
+     // Fine paving detail stays in the texture. These low-frequency
+     // tones follow whole stretches of pavement, even at high altitude.
+     const patch=.5*sn(.066*x+.041*z)+.31*cs(.12*z-.023*x)+.19*sn(.33*x-.29*z)
+     beta*=(street?1.053+patch*.108:1+patch*.053)*(edge?(street?.84:.885):1)
+    }
     if(id==='meadow')beta*=.89+.083*sn(x*.041+z*.021)+.038*sn(x*.13-z*.073)
     bt.pos.push(x,y,z)
     if(grid){
@@ -245,24 +264,50 @@ export function roads(b){
      for(let j=0;j<3;j++)b.card(x,y+1.3,z,2.56,2.7,j*pi/3,'needles',.083)
     }
    }else if(s>11&&end<len-11&&width>7.25){
-    if(Math.round(s/4.1)%2===0)strip(b,pt(s),pt(end),.109,'#f3cf83')
+    const q=pt((s+end)*.5)
+    if(Math.round(s/4.1)%2===0&&!nearCrossing(...q,5.37)&&surface(...q,true)==='asphalt')
+     strip(b,pt(s),pt(end),.109,'#e6ca8d')
    }
   }
  }
  // Crossing stripes are draped individually so that they remain flush to a grade.
- let crossings=[[B,1286,34.36,0,38.46],[B,1454.9,427,90,39.78],[W,-58,-156,1,31],[G,416,280,2,8],[G,703,325,5,8],[G,410,516,2,8],[G,683,574,4,8],[G,884,569,4,8],[G,482,587,92,7.3],[G,431,504,92,7],[G,724,596,93,7],[G,737,526,92,7],[G,673,739,7,8],[G,799,805,94,7],[G,703,802,93,7],[B,1149,207,90,7],[B,1149,311,90,8],[B,1277,398,1,7],[B,1024,386,0,7],[B,1268,469,1,7],[B,962,311,90,7],[B,1252,310,90,7],[B,1302,431,90,7],[B,1294,81,90,7],[B,931,206,90,7]]
+ paintCrossings(b)
+ b.zone('10 校外路口、校门铺装与停车线')
+ const crossings=[[B,1286,34.36,0,38.46],[B,1454.9,427,90,39.78],[W,-58,-156,1,28.6]]
  for(let [F,x,z,t,w]of crossings){
   let m=localFrame([...F.p(x,z),F.a*180/pi+t])
-  for(let k=-w/2+.39;k<w/2;k+=.82)strip(b,m.p(k,-2.26),m.p(k,2.26),.485,'#f7f6ee','plain',.044)
+  for(let k=-w/2+.39;k<w/2;k+=.82){
+   const valid=[-2.26,0,2.26].every(v=>['gate','asphalt'].includes(surface(...m.p(k,v),true)))
+   if(valid)strip(b,m.p(k,-2.26),m.p(k,2.26),.485,'#f7f6ee','plain',.044)
+  }
+ }
+ b.zone('10 双校区｜停车位与车挡')
+ // Validate the whole bay, including both lines. Previous rows continued
+ // over paths and the access lane through the Guishan lot.
+ function parking(place,count,spacing,depth){
+  const lines=new Set()
+  for(let i=0;i<count;i++){
+   const start=i*spacing
+   let safe=true
+   for(let j=0;j<=6&&safe;j++)for(let k=0;k<=10;k++)
+    if(surface(...place(start+spacing*j/6,k*depth/10),true)!=='parking'){safe=false;break}
+   if(!safe)continue
+   lines.add(i);lines.add(i+1)
+   strip(b,place(start,0),place(start+spacing,0),.107,'#e5e1cb')
+   for(const s of [.21,.79]){
+    const u=start+s*spacing
+    strip(b,place(u-.285,.78),place(u+.285,.78),.147,'#514e45','plain',.064)
+    strip(b,place(u-.17,.78),place(u+.17,.78),.151,'#dab059','plain',.075)
+   }
+  }
+  for(const i of lines)strip(b,place(i*spacing,0),place(i*spacing,depth),.111,'#e8e4d3')
  }
  for(let [x,z,t] of [[433,470,3],[482,471,3],[299,680,94],[740,825,4],[812,829,5]]){
   let a=localFrame([...G.p(x,z),25+t])
-  for(let j=0;j<=8;j++)strip(b,a.p(j*2.56-10,0),a.p(j*2.56-10,5.2),.105,'#f8f6d8')
-  strip(b,a.p(-10,0),a.p(10.48,0),.104,white)
+  parking((u,v)=>a.p(u-10,v),8,2.56,5.2)
  }
- for(let x of [945,968,990])for(let z of [341,369,394]){
-  for(let j=0;j<10;j++)strip(b,B.p(x,z+j*2.48),B.p(x+5.1,z+j*2.48),.12,'#f0eedd')
- }
+ for(let x of [945,968,990])for(let z of [341,369,394])
+  parking((u,v)=>B.p(x+v,z+u),9,2.48,5.1)
  b.zone('10 思雅路｜下穿口')
  tunnel(b,true);tunnel(b,false);buriedRoad(b);retaining(b)
  // Road edge detailing on both approaches: longitudinal railing and curb support.

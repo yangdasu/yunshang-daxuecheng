@@ -1,3 +1,4 @@
+import {nearCrossing} from './crossings.js'
 // Details follow the grade of the visible triangulation. Ornament, pole spacing
 // and planting species are interpreted from street and aerial photography.
 import {campusData as data,guishan as G,baichuan as B,localFrame,ground,surface,tileAt} from './survey.js'
@@ -76,7 +77,7 @@ export function streets(b){
     if(d.n==='北门内环路'&&drain<55)continue
     for(const side of sides){
      const u=side*(d.w*.5-.253),p=xy(t,u)
-     if(!clear(p,1.63))continue
+     if(!clear(p,1.63)||nearCrossing(...p,3.8))continue
      if(surface(...p,true)!=='asphalt')continue
      // Every corner follows the actual grade, including the slots.
      const point=(m,q,h)=>{
@@ -91,7 +92,7 @@ export function streets(b){
    }
    for(;manhole<=distance+l;manhole+=93.343){
     const p=xy(manhole-distance,(j%2?-1:1)*d.w*.207)
-    if(!clear(p,1))continue
+    if(!clear(p,1)||nearCrossing(...p,3.8))continue
     if(surface(...p,true)!=='asphalt')continue
     const point=(r,k,h)=>{
      const x=p[0]+r*cs((k+.5)*pi/8),z=p[1]+r*sn((k+.5)*pi/8)

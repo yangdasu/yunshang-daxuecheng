@@ -1,4 +1,5 @@
-import {exteriorBay,foyer,runoff,roofTrim,bayUV} from './facade.js'
+import {dormEnds,flatDetail,museumRoof,roofLights} from './rooflines.js'
+import {residenceBay,exteriorBay,foyer,runoff,roofTrim,bayUV} from './facade.js'
 import {baichuanWall,eastCourt} from './quads.js'
 import {civic} from './auditorium.js'
 import {teachingWall,mainTeaching,gablePanel} from './teaching.js'
@@ -566,6 +567,7 @@ export function history(b){
  b.rect(0,25.21,10.82,.62,'展馆玻璃门',H+4.85)
  flatRoof(b,0,H+16.21,22.63,13,5.31,smoke)
  flatRoof(b,0,H+15.26,0,41.9,45.55,smoke)
+ museumRoof(b,H+15.39)
  b.frameAt(0,H,-22.44,pi);windows(b,0,2.2,.02,39,11,4,3.68,.7,2.43)
  b.origin(null)
 }
@@ -579,7 +581,7 @@ function floorFace(b,def,a,d,lo,hi){
  const dorm=['dorm','red','high'].includes(style),brick=style==='red'||style==='high'
  const school=style==='school',gym=style==='gym',temp=style==='change',admin=def.id==='B01'
  const gable=school&&def.c==='贵山',villa=style==='dorm',lab=style==='lab'
- const tint=brick?'#b55440':admin?'#e7d3be':temp?'#bbb5ab':style==='dining'?'#ede2d3':gym?'#c2ccd1':dorm?'#f3f1ee':gable?'#fffefd':lab?'#f7fafa':'#f1e8d7'
+ const tint=brick?'#c87054':admin?'#e7d3be':temp?'#bbb5ab':style==='dining'?'#ede2d3':gym?'#c2ccd1':dorm?'#f3f1ee':gable?'#fffefd':lab?'#f7fafa':'#f1e8d7'
  const wall=brick?'bricks':gable||lab?'limestone':'stone',below=lo?.012:1.55
  b.frameAt((a[0]+d[0])*.5,def.y+base,(a[1]+d[1])*.5,theta)
  b.front(0,(h-below)*.5,0,w+.006,h+below,tint,wall,0,[0,lo,w/4,lo,w/4,hi,0,hi],lo?.03:.14)
@@ -620,7 +622,7 @@ function floorFace(b,def,a,d,lo,hi){
    }
    continue
   }
-  if(brick&&!shortEnd){
+  if(brick&&!shortEnd&&(style!=='red'||!j)){
    b.front(0,Y,.032,w-.58,H-.038,j===def.n-1?'#fff9e9':'#faf6ed','stone')
    for(let i=1;i<bays;i+=2)b.front((i-bays*.5)*span,Y,.064,span*.67,H-.083,'#aa4736','bricks')
   }
@@ -632,6 +634,10 @@ function floorFace(b,def,a,d,lo,hi){
    const width=span*(gym?.88:shortEnd?.34:brick?.55:dorm?.7:.78)
    const warm=rnd()<.113
    if(door)continue
+   if(style==='red'&&j>0&&!shortEnd){
+    residenceBay(b,x,Y,span,H,i,j,warm)
+    continue
+   }
    exteriorBay(b,x,Y,width,windowH,style,j,i,warm)
    const W=width,y=Y,height=windowH
    if(dorm&&j>0&&w>23){
@@ -717,10 +723,12 @@ function cap(b,block,def,i){
  let h=H+(i%4)*.014
  const gable=def.c==='贵山'&&style==='school'
  const stepped=(def.id==='G13'||def.id==='G14')&&floors===4
- const flat=(!stepped&&floors<def.n)||['lab','aux','admin','change','gym'].includes(style)||['G03','G04','G05','G06','G08'].includes(def.id)
+ const flat=['G19','G20'].includes(def.id)||(!stepped&&floors<def.n)||['lab','aux','admin','change','gym'].includes(style)||['G03','G04','G05','G06','G08'].includes(def.id)
  const attic=style==='red'&&floors===def.n?2.365:0
  const rise=flat?0:Math.min(4.95,Math.min(width,depth)*(gable?.185:.144))
- b.rect(0,0,width,depth,def.name,Math.max(H+rise+attic,H+.82),-1.6)
+ const top=style==='gym'?3.9:def.id==='G21'?5.8:def.id==='G04'?3.3:.82
+ const turret=attic&&width>54?4.52:0
+ b.rect(0,0,width,depth,def.name,H+Math.max(rise+attic+turret,top),-1.6)
  b.box(0,h-.2,0,width+.75,.47,depth+.75,'#c2c0b7','concrete')
  if(flat){
   b.plane(0,h+.054,0,width+.58,depth+.58,style==='gym'?'#d9e0de':'#aaa9a1',style==='gym'?'metal':'concrete')
@@ -729,7 +737,8 @@ function cap(b,block,def,i){
    b.box(0,h+.37,s*depth*.5,width,.73,.23,'#d8d6ce','stone')
    b.box(s*width*.5,h+.37,0,.23,.73,depth,'#d8d6ce','stone')
   }
-  roofTrim(b,width,depth,h,style,floors<def.n)
+  const specific=['G03','G04','G06','G11','G12','G21'].includes(def.id)||(['G19','G20'].includes(def.id)&&i<2)||style==='gym'
+  roofTrim(b,width,depth,h,style,floors<def.n||specific)
   if(floors<def.n)return
   if(['G15','G16','G11','G12'].includes(def.id)){
    b.box(0,h+.854,0,width+2.91,.22,depth+2.91,'#515959','metal')
@@ -742,17 +751,11 @@ function cap(b,block,def,i){
      b.box((width*.5+.546)*s,h+.558,k*2.4,1.52,.48,.127,'#484e51','metal')
    }
   }
-  if(style==='gym'){
-   for(let n=-2;n<=2;n++)b.box(n*width*.18,h+.23,0,width*.066,.39,depth*.83,'#ccdad9','skyglass')
-   return
-  }
+  if(flatDetail(b,def.id,i,width,depth,h,style))return
   if(Math.max(width,depth)>38&&style!=='change'){
    for(let s of [-1,1]){
     b.box(s*width*.32,h+.89,-depth*.25,Math.min(7,width*.26),1.71,Math.min(6,depth*.3),'#dad4c8','stone')
     b.box(s*width*.32,h+1.82,-depth*.25,Math.min(7.4,width*.265),.18,Math.min(6.3,depth*.316),white,'snow')
-   }
-   if(def.id==='G11'||def.id==='G12'){
-    for(let i=-Math.floor(width/5.4);i<=Math.floor(width/5.4);i++)for(const k of [-1,1])b.box(i*2.41,h+.562,k*depth*.21,2.29,.163,depth*.27,'#625650','glass',0,-.17)
    }
   }
   return
@@ -774,6 +777,7 @@ function cap(b,block,def,i){
    }
   }
   h+=attic
+  dormEnds(b,width,depth,h,rise)
  }
  // Half-hipped ridges follow the observed long axis. Guishan teaching
  // buildings show a vermilion gable under a short secondary eave.
@@ -799,9 +803,11 @@ function cap(b,block,def,i){
   }
   if((def.id==='B06'||def.id==='B07')&&i<2)roofPanels(b,i,d,xr,h,rise)
  }
- const ridge=brick?'#b4553c':gable?'#343e4c':'#665e55'
- const color=brick?'#f8c2ad':style==='school'&&!gable?'#d0e2ee':gable?'#c1cbd3':style==='dorm'?'#dde0e4':'#d2cfc6'
- const tile=brick?'terra':'roof'
+ roofLights(b,def.id,i,w,d,h,rise)
+ const terracotta=brick||['BD8','BW04','BW05'].includes(def.id)
+ const ridge=terracotta?'#b4553c':gable?'#343e4c':'#665e55'
+ const color=terracotta?'#e2b7a5':style==='school'&&!gable?'#d0e2ee':gable?'#c1cbd3':style==='dorm'?'#dde0e4':'#d2cfc6'
+ const tile=terracotta?'terra':'roof'
  if(gable){
   b.box(0,h-.348,0,w-.31,.38,d-.31,'#eee2c8','limestone')
   b.box(0,h-.574,0,w-.87,.138,d-.87,'#dccba8','stone')
