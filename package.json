@@ -1,8 +1,10 @@
 {
-  "name": "yunshang-guimin",
+  "name": "yunshang-daxuecheng",
   "version": "0.1.5",
   "private": true,
-  "description": "云上贵民 · 贵州民族大学四季漫游",
+  "homepage": "https://yangdasu.github.io/yunshang-daxuecheng/",
+  "repository": "github:yangdasu/yunshang-daxuecheng",
+  "description": "云上大学城 · 贵阳花溪大学城八校 3D 漫游",
   "scripts": {
     "build": "node tools/build.cjs",
     "build:debug": "node tools/build.cjs --debug",

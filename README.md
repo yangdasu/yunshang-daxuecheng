@@ -1,6 +1,10 @@
 # 云上大学城 · 花溪八校漫游
 
-[进入云上大学城](https://yangdasu.github.io/yunshang-guimin/)　·　[云上贵民独立版](https://yangdasu.github.io/yunshang-guimin/guimin/)　·　[民大四处校门](https://yangdasu.github.io/yunshang-guimin/guimin/#gates)
+[进入云上大学城](https://yangdasu.github.io/yunshang-daxuecheng/)　·　[云上贵民独立版](https://yangdasu.github.io/yunshang-daxuecheng/guimin/)　·　[民大四处校门](https://yangdasu.github.io/yunshang-daxuecheng/guimin/#gates)
+
+从贵州财经大学西大门出发，沿山坡走进贵州师范大学，在贵州民族大学风雨桥边骑车，或用无人机俯瞰花溪大学城。支持电脑和手机。
+
+[![云上大学城实机画面，角色站在贵州财经大学西大门前](university-town.jpg)](https://yangdasu.github.io/yunshang-daxuecheng/)
 
 05.12 版合入贵州师范大学花溪校区的建筑、道路和山坡。首次选择「单人漫游」从贵州财经大学西大门出发。已有存档会从上次的位置继续。
 
@@ -19,6 +23,6 @@
 
 ## 来源与使用范围
 
-沿用 Star Yang 制作的[《云上贵财》](https://github.com/yangdasu/yunshang-guicai) v0.1.8（[原作说明](GUICAI.md)）和[《云上贵民》](https://github.com/yangdasu/yunshang-guimin)（[连通版说明](minzu/README.md)）。引用和分享请保留作者、原项目链接和[第三方许可](licenses/)。师大建筑与坡面来自《花溪双校_山坡地形修订》模型，地形、建筑和道路有简化及估算，仅供虚拟漫游，请勿用作导航或测绘。
+沿用 Star Yang 制作的[《云上贵财》](https://github.com/yangdasu/yunshang-guicai) v0.1.8（[原作说明](GUICAI.md)）和[《云上贵民》](https://github.com/yangdasu/yunshang-daxuecheng/tree/v0.1.5)（[连通版说明](minzu/README.md)）。引用和分享请保留作者、原项目链接和[第三方许可](licenses/)。师大建筑与坡面来自《花溪双校_山坡地形修订》模型，地形、建筑和道路有简化及估算，仅供虚拟漫游，请勿用作导航或测绘。
 
 基础资料包括 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)（ODbL）、[GlobalBuildingAtlas](https://doi.org/10.5194/essd-17-6647-2025)（Zhu 等，CC BY-NC 4.0）、ESA WorldCover 2021 v200、Copernicus DEM 和 Sentinel 数据。含 GBA 派生资料，仅供非商业研究。

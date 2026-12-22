@@ -1,10 +1,10 @@
 # 云上贵民
 
-[开始漫游](https://yangdasu.github.io/yunshang-guimin/) · [从校门进入](https://yangdasu.github.io/yunshang-guimin/#gates) · [下载离线网页与三维模型](https://github.com/yangdasu/yunshang-guimin/releases/latest)
+[开始漫游](https://yangdasu.github.io/yunshang-daxuecheng/minzu/) · [从校门进入](https://yangdasu.github.io/yunshang-daxuecheng/minzu/#gates) · [下载离线网页与三维模型](https://github.com/yangdasu/yunshang-daxuecheng/releases/tag/v0.1.1)
 
 贵州民族大学贵山、百川双校区的非官方 3D 四季漫游。可以从风雨桥出发，也可以在首页选择贵山二号门、三号门或百川北门、东门。沿着步道找齐六件校园旧物，骑车去图书馆，或用无人机俯瞰两座校园。
 
-[![贵山三号门、二号门和百川北门、东门的春季实机画面](preview.jpg)](https://yangdasu.github.io/yunshang-guimin/#gates)
+[![贵山三号门、二号门和百川北门、东门的春季实机画面](preview.jpg)](https://yangdasu.github.io/yunshang-daxuecheng/minzu/#gates)
 
 ## 开始体验
 
@@ -27,7 +27,7 @@
 
 ## 模型下载
 
-[版本下载页](https://github.com/yangdasu/yunshang-guimin/releases/latest)提供单文件网页、四季 Blender 工程和独立春季 GLB。Blender 工程每季有 28 个相机，第 25 至 28 号分别从校外看贵山三号门、二号门、百川北门和东门。人物交互与实时天气在网页中体验。
+[版本下载页](https://github.com/yangdasu/yunshang-daxuecheng/releases/tag/v0.1.1)提供单文件网页、四季 Blender 工程和独立春季 GLB。Blender 工程每季有 28 个相机，第 25 至 28 号分别从校外看贵山三号门、二号门、百川北门和东门。人物交互与实时天气在网页中体验。
 
 ## 本地构建
 
