@@ -94,3 +94,8 @@ body[data-minzu] #overlay.huaxi #panel{width:min(92vw,910px);max-height:91dvh;ov
 #normalGrid span{display:block;padding:10px 8px;font-size:14px;font-weight:700}
 #normalGrid button:is(:focus,:hover){background:#17534e;color:#fff}
 @media(max-width:740px){#normalGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}#normalGrid img{aspect-ratio:2.44}#normalGrid span{padding:6px;font-size:12px}}
+
+#hxFoot #hxWalks{background:#93284b;color:white}
+@media(min-width:900px){#laneList:has([data-street]){grid-template-columns:repeat(4,minmax(0,1fr))}}
+#laneList [data-street] img{aspect-ratio:16/9;object-fit:cover}
+#laneList [data-street] b{font-size:14px}
