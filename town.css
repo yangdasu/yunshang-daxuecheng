@@ -1,0 +1,96 @@
+#startMenu #hxStart{color:#e6faff}
+#startMenu #hxStart:hover{color:var(--lime)}
+#tools #hxBtn{font-weight:750;padding:0 13px;letter-spacing:.05em}
+#overlay:has(#hxMap) article{max-width:920px;width:min(93vw,920px)}
+#hxMap{display:grid;grid-template-columns:1.24fr 1fr;gap:18px;align-items:center}
+#hxMap figure{margin:0;position:relative;border-radius:15px;overflow:hidden;background:#cfddd4}
+#hxMap img{display:block;width:100%}
+#hxMap #hxList{display:grid;gap:4px}
+#hxMap button,#hxMore{display:flex;align-items:center;justify-content:flex-start;gap:.75em;background:#eaf2f3;color:#234050;border:0;border-radius:9px;font:600 14px/1.2 "Microsoft YaHei",sans-serif;padding:9px 12px;text-align:left}
+#hxMap button:hover,#hxMap button:focus,#hxMore:hover{background:#174e52;color:#fff}
+#hxMap button b{font:650 12px monospace;min-width:23px;opacity:.7}
+#hxMap figure button{position:absolute;transform:translate(-50%,-50%);border-radius:50%;height:26px;width:26px;padding:0;justify-content:center;color:#fff;border:2px solid #fff;background:#1b525a;box-shadow:0 3px 7px #06273335;font:700 11px monospace}
+#hxMap figure button:hover,#hxMap figure button:focus{background:#ad542e;z-index:2}
+#hxMap figure i{position:absolute;border-radius:50%;width:11px;height:11px;background:#ff6532;outline:2px solid white;transform:translate(-50%,-50%);pointer-events:none}
+#hxFoot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:14px;font-size:12px;color:#547077}
+#hxFoot a{color:inherit}
+@media(max-width:710px){
+ #hxMap{grid-template-columns:1fr;gap:10px}
+ #hxMap figure{max-width:290px;margin:auto;width:100%}
+ #hxMap #hxList{grid-template-columns:repeat(2,1fr)}
+ #hxMap button{font-size:12px;padding:9px 5px;gap:4px;min-height:42px}
+ #hxMap button b{min-width:16px;font-size:10px}
+ #hxMap figure button{height:21px;width:21px;font-size:9px}
+ #tools #hxBtn{padding:0 6px;font-size:12px}
+}
+
+#overlay #hxMap figure button{min-height:0;min-width:0;padding:0;line-height:1}
+#overlay #hxMap figure button:hover{transform:translate(-50%,-50%) scale(1.15)}
+#overlay #hxMap figure img{max-width:100%;height:auto}
+@media(max-width:710px){#overlay:has(#hxMap) article{width:min(93vw,440px);max-height:91dvh}}
+#hxFoot button{background:#e7f0f1;color:#1d4650;border-radius:11px;padding:11px 14px;font:600 14px/1.2 "Microsoft YaHei",sans-serif;min-height:38px}
+#hxFoot #hxGM,#hxFoot #hxHere{background:#14695e;color:#fff}
+#hxFoot button:hover{filter:brightness(.92)}
+#hxMinzu{position:absolute;left:32px;top:110px;padding:12px 17px;color:#fff;background:#125951e8;font:650 15px/1.15 "Microsoft YaHei",sans-serif;z-index:2;border-radius:26px}
+body:is(.opening,.indoors,.observing,.flying) #hxMinzu,body:has(#overlay:not([hidden]),#proCamera:not([hidden]),#climate:not([hidden])) #hxMinzu{display:none}
+body[data-minzu] #hxHome{color:#fff;font-weight:700}
+body[data-minzu] #overlay.huaxi #panel{width:min(92vw,910px);max-height:91dvh;overflow:auto}
+@media(max-width:850px),(pointer:coarse){
+ #hxMinzu{left:14px;top:calc(195px + env(safe-area-inset-top));font-size:12px;padding:10px 11px}
+ #hxFoot button{font-size:12px;padding:8px 10px}
+ #hxFoot{gap:6px}
+ #hxMap #hxList button{min-height:35px}
+ #hxMap figure{max-width:240px}
+}
+@media(max-height:495px){#hxMinzu{top:65px;left:34vw}}
+#overlay:has(#gmMarks) article{width:min(91vw,770px);max-height:91dvh;overflow:auto}
+#gmMarks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px}
+#gmMarks button{display:block;padding:0;text-align:left;color:#1a3f46;background:#e4efeb;font-size:15px;font-weight:700;overflow:hidden;border-radius:12px;border:none}
+#gmMarks button:is(:focus-visible,:hover){background:#145a55;color:white}
+#gmMarks img{display:block;width:100%;aspect-ratio:1.65;object-fit:cover}
+#gmMarks span{display:block;padding:10px 9px}
+#hxFoot span{margin-left:auto}
+@media(max-width:660px){#gmMarks{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}#gmMarks button{font-size:12px}#gmMarks span{padding:9px 5px}}
+#fieldList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#fieldList button{display:block;text-align:left;border:0;background:#e0eeeb;color:#154747;font-weight:650;font-size:14px;padding:16px;border-radius:10px}
+#fieldList button:is(:hover,:focus){background:#1a5a55;color:white}
+#overlay:has(#fieldList) article{width:min(92vw,760px);max-height:90dvh;overflow:auto}
+@media(max-width:650px){#fieldList button{font-size:12px;padding:11px}#fieldList{gap:6px}}
+#overlay #hxMap figure #hxSat{top:auto;left:7px;bottom:7px;transform:none;width:auto;min-height:26px;height:auto;max-width:96%;padding:6px 10px;border-radius:8px;background:#183a3eea;color:#fff;font:600 11px/1.2 "Microsoft YaHei";border:1px solid #ffffff8a}
+#overlay #hxMap figure #hxSat:hover{background:#12645a}
+
+#overlay:has(#hxMap) article,#overlay:has(#laneList) article{max-height:91dvh;overflow:auto}
+#overlay:has(#laneList) article{width:min(94vw,845px)}
+#hxFoot #hxLanes{background:#126659;color:#fff}
+#laneList{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#laneList button{display:block;text-align:left;border:0;background:#e5efec;color:#395e60;font:500 13px/1.45 'Microsoft YaHei',sans-serif;padding:0;border-radius:12px;overflow:hidden}
+#laneList button:is(:hover,:focus){background:#145b54;color:white}
+#laneList img{display:block;width:100%;aspect-ratio:2.45;object-fit:cover}
+#laneList span{display:block;padding:9px 12px}
+#laneList b{display:block;font-size:15px}
+.laneNote{color:#345759;font-size:14px;margin:6px 0 14px}
+@media(max-width:680px){#laneList{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#laneList b{font-size:12px}#laneList span{font-size:11px;padding:6px}#laneList img{aspect-ratio:2.1}}
+
+#startMenu .brand{display:grid;grid-template-columns:auto auto;column-gap:.28em;align-items:center;color:#fff;font-size:clamp(30px,min(4.25vw,7.5dvh),112px);pointer-events:none}
+#townMark{width:1.45em;height:1.45em;grid-row:1/3;filter:drop-shadow(1px 2px 4px #082c365e)}
+#startMenu .brand div{font:950 1em/1.15 "Microsoft YaHei","PingFang SC",sans-serif;letter-spacing:.025em;transform:skew(-8deg);white-space:nowrap}
+#startMenu .brand span{margin-left:.025em}
+#startMenu .brand b{font:700 .225em/1.4 Arial,sans-serif;letter-spacing:.205em;margin:.3em 0 0 .23em;color:#edf7ee;white-space:nowrap}
+@media(max-aspect-ratio:1/1){#startMenu .brand{font-size:min(7.5vw,5dvh);grid-template-columns:1fr;gap:0}#townMark{width:1.54em;height:1.54em;margin-bottom:.22em;grid-row:1}}
+@media(max-width:600px){#startMenu .brand{font-size:min(7.3vw,6dvh)}}
+
+#hxFoot #hxCourts{background:#584382;color:white}
+@media(min-width:900px){
+ #laneList:has([data-court]){grid-template-columns:repeat(4,minmax(0,1fr))}
+ #laneList [data-court] img{aspect-ratio:16/9}
+ #laneList [data-court] span{padding:9px;font-size:12px}
+ #laneList [data-court] b{font-size:14px}
+}
+
+#hxFoot #hxNormal{background:#0c5b50;color:white}#overlay:has(#normalGrid) article{width:min(94vw,990px);max-width:990px}
+#normalGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+#normalGrid button{display:block;padding:0;text-align:left;color:#164841;background:#e4eee9;overflow:hidden;border-radius:10px}
+#normalGrid img{width:100%;aspect-ratio:1.65;display:block;object-fit:cover}
+#normalGrid span{display:block;padding:10px 8px;font-size:14px;font-weight:700}
+#normalGrid button:is(:focus,:hover){background:#17534e;color:#fff}
+@media(max-width:740px){#normalGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}#normalGrid img{aspect-ratio:2.44}#normalGrid span{padding:6px;font-size:12px}}
