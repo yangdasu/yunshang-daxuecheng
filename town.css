@@ -99,3 +99,8 @@ body[data-minzu] #overlay.huaxi #panel{width:min(92vw,910px);max-height:91dvh;ov
 @media(min-width:900px){#laneList:has([data-street]){grid-template-columns:repeat(4,minmax(0,1fr))}}
 #laneList [data-street] img{aspect-ratio:16/9;object-fit:cover}
 #laneList [data-street] b{font-size:14px}
+
+#hxFoot #hxYards{background:#99480b;color:#fff}
+#laneList [data-yard] img{aspect-ratio:16/9;object-fit:cover}
+#laneList [data-yard] b{font-size:14px}
+@media(min-width:850px){#laneList:has([data-yard]){grid-template-columns:repeat(3,minmax(0,1fr))}#laneList [data-yard] img{max-height:13vh}}
