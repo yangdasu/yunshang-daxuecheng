@@ -27,6 +27,31 @@
 #overlay #hxMap figure button{min-height:0;min-width:0;padding:0;line-height:1}
 #overlay #hxMap figure button:hover{transform:translate(-50%,-50%) scale(1.15)}
 #overlay #hxMap figure img{max-width:100%;height:auto}
+/* Keep each leader anchored to the projected entrance, including on satellite layers. */
+#hxMap figure button[data-campus]{
+  margin-left:var(--dx);margin-top:var(--dy);font-size:10px;
+}
+#hxMap figure button[data-campus]::before{
+  content:"";position:absolute;pointer-events:none;left:50%;top:50%;height:2px;
+  width:hypot(var(--dx),var(--dy));transform-origin:left center;
+  transform:rotate(atan2(calc(-1 * var(--dy)),calc(-1 * var(--dx))));
+  background:linear-gradient(to right,transparent 12px,#183a3e 12px);
+  filter:drop-shadow(0 1px 0 white);
+}
+#hxMap [data-campus="01"]{--dx:34px;--dy:-10px}
+#hxMap [data-campus="02E"]{--dx:2px;--dy:-27px}
+#hxMap [data-campus="02W"]{--dx:1px;--dy:-23px}
+#hxMap [data-campus="03N"]{--dx:40px;--dy:10px}
+#hxMap [data-campus="03S"]{--dx:-14px;--dy:22px}
+#hxMap [data-campus="04"]{--dx:-29px;--dy:-16px}
+#hxMap [data-campus="05"]{--dx:-25px;--dy:1px}
+#hxMap [data-campus="06"]{--dx:23px;--dy:-3px}
+#hxMap [data-campus="07"]{--dx:-23px;--dy:12px}
+#hxMap [data-campus="08"]{--dx:4px;--dy:20px}
+@media(max-width:850px),(pointer:coarse){
+ #hxMap figure{margin-inline:auto;width:100%}
+ #hxMap figure button[data-campus]{width:26px;height:26px}
+}
 @media(max-width:710px){#overlay:has(#hxMap) article{width:min(93vw,440px);max-height:91dvh}}
 #hxFoot button{background:#e7f0f1;color:#1d4650;border-radius:11px;padding:11px 14px;font:600 14px/1.2 "Microsoft YaHei",sans-serif;min-height:38px}
 #hxFoot #hxGM,#hxFoot #hxHere{background:#14695e;color:#fff}
@@ -109,3 +134,8 @@ body[data-minzu] #overlay.huaxi #panel{width:min(92vw,910px);max-height:91dvh;ov
 #laneList [data-entry] img{aspect-ratio:16/9;object-fit:cover}
 #laneList [data-entry] b{font-size:14px}
 @media(min-width:850px){#laneList:has([data-entry]){grid-template-columns:repeat(3,minmax(0,1fr))}#laneList [data-entry] img{max-height:13vh}}
+
+#hxFoot #hxQuads{background:#175499;color:#fff}
+#laneList [data-quad] img{aspect-ratio:16/9;object-fit:cover}
+#laneList [data-quad] b{font-size:14px}
+@media(min-width:850px){#laneList:has([data-quad]){grid-template-columns:repeat(3,minmax(0,1fr))}#laneList [data-quad] img{max-height:13vh}}
